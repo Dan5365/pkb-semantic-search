@@ -41,7 +41,7 @@
 **Facts from the answers (as reported):**
 - Most respondents keep fewer than 100 notes and use Apple Notes.
 - Keyword search and browsing are the most common ways to find a note.
-- Half of respondents say they sometimes or rarely fail to find a note they know exists.
+- Three quarters of respondents (6 of 8, 75%) say they sometimes or rarely fail to find a note they know exists.
 - Most respondents who expressed an opinion consider search by meaning useful.
 
 **Assumptions (not confirmed by this sample):**
