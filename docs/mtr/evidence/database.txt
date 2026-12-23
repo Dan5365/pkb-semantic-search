@@ -1,0 +1,20 @@
+                           version                           
+-------------------------------------------------------------
+ PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+(1 row)
+
+ extversion 
+------------
+ 0.8.2
+(1 row)
+
+ notes 
+-------
+   120
+(1 row)
+
+ chunks | dimension 
+--------+-----------
+    120 |       384
+(1 row)
+

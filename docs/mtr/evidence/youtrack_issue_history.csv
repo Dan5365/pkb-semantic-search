@@ -1,0 +1,2 @@
+issue_id,assignee,state,resolved_date,due_date,actual_minus_due_calendar_days,sprint,original_estimate,actual_hours,actual_cost_kzt,pull_request,commit,merge_commit,source
+PKB-14,maratyerkanat,Done,2026-10-21,2026-10-23,-2,No fix version,Not estimated,,,1,e0f2f8b,ae9c4dc,youtrack_PKB-14.png and local Git

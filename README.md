@@ -10,9 +10,9 @@ Semantic search module for a personal knowledge base on PostgreSQL with the pgve
 
 ## Project Status
 
-At the pre-defense-1 stage the repository contains analysis, design and planning artifacts; implementation is in progress.
+At MTR the repository contains a working local prototype: PostgreSQL/pgvector retrieval, note CRUD, local embeddings, React search and comparison, and development-only pilot evaluation. See [MTR checklist](docs/mtr/submission_checklist.md) and [Windows setup](docs/mtr/windows_setup.md).
 
-Planned components:
+Core prototype components:
 
 - Search module with three retrieval strategies: sparse (full-text search), dense (pgvector) and hybrid (Reciprocal Rank Fusion)
 - Embedding service: model selection and comparison, chunking
@@ -89,13 +89,17 @@ The research question is which strategy returns relevant notes higher in the lis
 
 | Service | Port | Status |
 |---|---|---|
-| Search Engine | 8002 | planned |
-| Embedding Service | 8003 | planned |
-| Frontend | 5173 | planned |
+| Search Engine and Notes API | 8002 | working |
+| Local embedding module | in-process | working |
+| React frontend | 8002 (built), 5173 (Vite dev) | working |
 
 ## Quick Start
 
-### PA2 proof of concept
+### MTR working prototype
+
+Follow [Windows setup](docs/mtr/windows_setup.md) for a clean Docker-based installation or the existing portable runtime. Start the dedicated database, initialize/migrate via `python -m services.setup`, import the synthetic fixture, build the React frontend (`npm ci`, `npm run build` inside `frontend`), and start the API. Open `http://127.0.0.1:8002/` for the live application. Use `requirements-mtr.txt` for the tested dependencies. The [MTR demo script](docs/mtr/demo_script.md) explains the live scenario.
+
+### Historical PA2 proof of concept
 
 Use Python 3.11 or 3.12, Docker with Compose, and a CPU with enough memory for the local model. The PoC uses an isolated PostgreSQL database. The `--index` command replaces the PoC corpus tables atomically, so use only a dedicated development database.
 
@@ -120,4 +124,4 @@ python -m pytest -q
 
 The benchmark reports real API results, raw rankings and timing. The public synthetic fixture has provisional judgments. Record development configuration before considering a held-out run. See [PA2 SRS](docs/pa2/srs.md), [evaluation plan](docs/pa2/verification_plan.md), and [submission checklist](docs/pa2/submission_checklist.md).
 
-Current evidence: dataset hash and split checks and nine initial unit/API tests passed. Database/model integration has not been executed on this workstation because PostgreSQL/pgvector and Docker are unavailable. Full CRUD, React implementation and confirmatory experiments are planned.
+Current MTR evidence: 15 pytest tests passed (including actual database and embedding integration), 120 notes and 120 vectors indexed, two live browser scenarios passed (pilot search and full note lifecycle), 60 development-only benchmark trials. See `docs/mtr/evidence/`. The final confirmatory evaluation and actual sprint/cost records remain pending.

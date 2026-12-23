@@ -1,0 +1,140 @@
+{
+  "corpus_version": "beccd78c7249df397776fde646670bc4729c741da9a1312c60741967c4d1c1c1",
+  "strategies": {
+    "sparse": {
+      "requested_strategy": "sparse",
+      "effective_strategy": "sparse",
+      "requested_k": 5,
+      "returned_count": 2,
+      "status": "ok",
+      "score_type": "ts_rank_cd",
+      "corpus_version": "beccd78c7249df397776fde646670bc4729c741da9a1312c60741967c4d1c1c1",
+      "model": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "index": "exact",
+      "results": [
+        {
+          "note_id": "N077",
+          "title": "В списке зависимостей проекта указал PostgreSQL…",
+          "excerpt": "В списке зависимостей проекта указал PostgreSQL с расширением pgvector для хранения эмбеддингов и поиска ближайших заметок.",
+          "chunk_id": null,
+          "score": 0.1,
+          "rank": 1
+        },
+        {
+          "note_id": "N086",
+          "title": "Состояние службы базы на Ubuntu проверяю…",
+          "excerpt": "Состояние службы базы на Ubuntu проверяю через systemctl status postgresql. В поле Active видно, запущена ли служба.",
+          "chunk_id": null,
+          "score": 0.1,
+          "rank": 2
+        }
+      ]
+    },
+    "dense": {
+      "requested_strategy": "dense",
+      "effective_strategy": "dense",
+      "requested_k": 5,
+      "returned_count": 5,
+      "status": "ok",
+      "score_type": "cosine_similarity",
+      "corpus_version": "beccd78c7249df397776fde646670bc4729c741da9a1312c60741967c4d1c1c1",
+      "model": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "index": "exact",
+      "results": [
+        {
+          "note_id": "N077",
+          "chunk_id": "N077-0",
+          "excerpt": "в списке зависимостеи проекта указал postgresql … в списке зависимостеи проекта указал postgresql с расширением pgvector для хранения эмбеддингов и поиска ближаиших заметок.",
+          "score": 0.713466227054596,
+          "title": "В списке зависимостей проекта указал PostgreSQL…",
+          "rank": 1
+        },
+        {
+          "note_id": "N086",
+          "chunk_id": "N086-0",
+          "excerpt": "состояние службы базы на ubuntu проверяю … состояние службы базы на ubuntu проверяю через systemctl status postgresql. в поле active видно, запущена ли служба.",
+          "score": 0.6957024517236691,
+          "title": "Состояние службы базы на Ubuntu проверяю…",
+          "rank": 2
+        },
+        {
+          "note_id": "N033",
+          "chunk_id": "N033-0",
+          "excerpt": "для поиска по векторам на сервере … для поиска по векторам на сервере нужен pgvector. в каждои базе включаю его sql - командои create extension if not exists vector.",
+          "score": 0.5018011628507884,
+          "title": "Для поиска по векторам на сервере…",
+          "rank": 3
+        },
+        {
+          "note_id": "N044",
+          "chunk_id": "N044-0",
+          "excerpt": "критерии эссе по философии из конспекта … критерии эссе по философии из конспекта : выделить проблему, разобрать ее через три перспективы и аргументировать личную позицию.",
+          "score": 0.4959665834903717,
+          "title": "Критерии эссе по философии из конспекта…",
+          "rank": 4
+        },
+        {
+          "note_id": "N117",
+          "chunk_id": "N117-0",
+          "excerpt": "мои следующии pr по интерфеису смотрит … мои следующии pr по интерфеису смотрит алия. просила приложить скриншоты для светлои и темнои темы.",
+          "score": 0.4643712639808655,
+          "title": "Мой следующий PR по интерфейсу смотрит…",
+          "rank": 5
+        }
+      ]
+    },
+    "hybrid": {
+      "requested_strategy": "hybrid",
+      "effective_strategy": "hybrid",
+      "requested_k": 5,
+      "returned_count": 5,
+      "status": "ok",
+      "score_type": "rrf",
+      "corpus_version": "beccd78c7249df397776fde646670bc4729c741da9a1312c60741967c4d1c1c1",
+      "model": "sentence-transformers/all-MiniLM-L6-v2@c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+      "index": "exact",
+      "results": [
+        {
+          "note_id": "N077",
+          "title": "В списке зависимостей проекта указал PostgreSQL…",
+          "excerpt": "В списке зависимостей проекта указал PostgreSQL с расширением pgvector для хранения эмбеддингов и поиска ближайших заметок.",
+          "chunk_id": null,
+          "score": 0.03278688524590164,
+          "rank": 1
+        },
+        {
+          "note_id": "N086",
+          "title": "Состояние службы базы на Ubuntu проверяю…",
+          "excerpt": "Состояние службы базы на Ubuntu проверяю через systemctl status postgresql. В поле Active видно, запущена ли служба.",
+          "chunk_id": null,
+          "score": 0.03225806451612903,
+          "rank": 2
+        },
+        {
+          "note_id": "N033",
+          "chunk_id": "N033-0",
+          "excerpt": "для поиска по векторам на сервере … для поиска по векторам на сервере нужен pgvector. в каждои базе включаю его sql - командои create extension if not exists vector.",
+          "score": 0.015873015873015872,
+          "title": "Для поиска по векторам на сервере…",
+          "rank": 3
+        },
+        {
+          "note_id": "N044",
+          "chunk_id": "N044-0",
+          "excerpt": "критерии эссе по философии из конспекта … критерии эссе по философии из конспекта : выделить проблему, разобрать ее через три перспективы и аргументировать личную позицию.",
+          "score": 0.015625,
+          "title": "Критерии эссе по философии из конспекта…",
+          "rank": 4
+        },
+        {
+          "note_id": "N117",
+          "chunk_id": "N117-0",
+          "excerpt": "мои следующии pr по интерфеису смотрит … мои следующии pr по интерфеису смотрит алия. просила приложить скриншоты для светлои и темнои темы.",
+          "score": 0.015384615384615385,
+          "title": "Мой следующий PR по интерфейсу смотрит…",
+          "rank": 5
+        }
+      ]
+    }
+  }
+}

@@ -29,10 +29,12 @@ docker-compose.override.yml
 .vscode/
 .DS_Store
 Thumbs.db
+~$*.docx
 
 # Embedding model cache and data
 models/
 data/
 private_data/
+.mtr-runtime/
 *.bin
 *.safetensors
