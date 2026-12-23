@@ -1,0 +1,13 @@
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pkb
+      POSTGRES_USER: pkb
+      POSTGRES_PASSWORD: ${PKB_DB_PASSWORD:?Set PKB_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pkb_db:/var/lib/postgresql/data
+volumes:
+  pkb_db:

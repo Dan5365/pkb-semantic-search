@@ -141,13 +141,13 @@ td.best { background: var(--hyb-soft); font-weight: 700; color: var(--hyb); }
       <span class="chip kw">Sparse</span>
       <span class="radio"></span>
       <h3>Полнотекстовый поиск</h3>
-      <div class="meta">PostgreSQL FTS, ранжирование ts_rank (BM25 — эквивалент)</div>
+      <div class="meta">PostgreSQL FTS, ранжирование ts_rank_cd</div>
       <ul>
         <li>Совпадение по словам и формам</li>
         <li>Не учитывает синонимы</li>
         <li>Быстрый, без эмбеддингов</li>
       </ul>
-      <code>SELECT id, ts_rank(tsv, q) AS score
+      <code>SELECT id, ts_rank_cd(tsv, q, 0) AS score
 FROM chunks, websearch_to_tsquery('russian', :query) q
 WHERE tsv @@ q
 ORDER BY score DESC LIMIT :k;</code>

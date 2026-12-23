@@ -1,0 +1,9 @@
+@startuml
+actor "Note author" as User
+actor Evaluator
+rectangle "Local PKB search" as PKB
+database "PostgreSQL / pgvector" as DB
+User --> PKB : query / results
+PKB --> DB : read / index
+Evaluator --> PKB : benchmark API
+@enduml

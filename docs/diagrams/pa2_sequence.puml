@@ -1,0 +1,11 @@
+@startuml
+participant Client
+participant FastAPI
+participant "Local model" as ML
+database PostgreSQL as DB
+Client -> FastAPI : POST query, k
+FastAPI -> ML : encode (dense/hybrid)
+FastAPI -> DB : FTS / cosine
+DB --> FastAPI : ranked notes
+FastAPI --> Client : RRF / response
+@enduml
