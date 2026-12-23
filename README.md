@@ -95,4 +95,29 @@ The research question is which strategy returns relevant notes higher in the lis
 
 ## Quick Start
 
-Setup instructions will be added once the first service is merged into the main branch.
+### PA2 proof of concept
+
+Use Python 3.11 or 3.12, Docker with Compose, and a CPU with enough memory for the local model. The PoC uses an isolated PostgreSQL database. The `--index` command replaces the PoC corpus tables atomically, so use only a dedicated development database.
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-pa2.txt
+$env:PKB_DB_PASSWORD = Read-Host 'Local database password'
+$env:PKB_DATABASE_URL = 'host=localhost port=5432 dbname=pkb user=pkb password=' + $env:PKB_DB_PASSWORD
+docker compose up -d
+python -m search_metrics.dataset_validator datasets/synthetic_v1
+python -m search_metrics.pilot_demo --index
+python -m uvicorn services.api:app --host 127.0.0.1 --port 8002
+```
+
+The first indexing command downloads weights for the pinned local model. After setup, set `HF_HUB_OFFLINE=1` for offline execution. Open `http://127.0.0.1:8002/docs` for OpenAPI and `GET /health`, `POST /search`, `POST /search/compare`. From another terminal:
+
+```powershell
+python -m search_metrics.benchmark --split dev --output pilot-dev.json
+python -m pytest -q
+```
+
+The benchmark reports real API results, raw rankings and timing. The public synthetic fixture has provisional judgments. Record development configuration before considering a held-out run. See [PA2 SRS](docs/pa2/srs.md), [evaluation plan](docs/pa2/verification_plan.md), and [submission checklist](docs/pa2/submission_checklist.md).
+
+Current evidence: dataset hash and split checks and nine initial unit/API tests passed. Database/model integration has not been executed on this workstation because PostgreSQL/pgvector and Docker are unavailable. Full CRUD, React implementation and confirmatory experiments are planned.

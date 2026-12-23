@@ -1,0 +1,13 @@
+@startuml
+node "Local workstation" {
+node "Browser (planned UI)" as UI
+node "Python host :8002" as API
+artifact "Model cache / CPU" as ML
+node "DB container :5432" as DB
+artifact "Evaluation CLI" as Eval
+}
+UI --> API : HTTP
+API --> ML : local
+API --> DB : SQL
+Eval --> API : HTTP
+@enduml

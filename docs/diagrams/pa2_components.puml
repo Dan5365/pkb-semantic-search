@@ -1,0 +1,11 @@
+@startuml
+component "React / HTML prototype" as UI
+component "FastAPI search" as API
+component "Local embedding" as ML
+database "PostgreSQL / pgvector" as DB
+component "Evaluation CLI" as Eval
+UI --> API : HTTP
+API --> ML : encode
+API --> DB : SQL
+Eval --> API : HTTP
+@enduml

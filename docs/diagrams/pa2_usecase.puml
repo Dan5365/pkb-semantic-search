@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+actor "Note author" as U
+actor Evaluator as E
+rectangle PKB {
+usecase "Search / select strategy" as S
+usecase "Compare three strategies" as C
+usecase "Offline annotation / metrics" as A
+}
+U --> S : FR-08
+U --> C : FR-09
+E --> A : FR-06
+@enduml

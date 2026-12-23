@@ -159,44 +159,40 @@ td.best { background: var(--hyb-soft); font-weight: 700; color: var(--hyb); }
     </div>
   </div>
 
-  <div class="annotator">
-    <label><input type="checkbox" checked> Режим разметки (только для разметчика): отмечайте, релевантна ли заметка запросу. Отметки сохраняются в размеченный набор, а не в пользовательские данные.</label>
-  </div>
-
   <div class="grid3">
     <div class="card">
-      <div class="col-head"><h3>Sparse</h3><span class="chip kw">BM25</span></div>
-      <div class="row-item"><span class="rank">#1</span>note_017 · chunk_0051 <span class="meta">4.21</span><div class="ex">Настройку индекса под нагрузку удобнее проверять, замеряя задержку…</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#2</span>note_042 · chunk_0137 <span class="meta">3.88</span><div class="ex">Параметры m и ef_construction у HNSW задают баланс…</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#3</span>note_031 · chunk_0098 <span class="meta">2.10</span><div class="ex">EXPLAIN ANALYZE показывает, использует ли запрос индекс…</div><div class="annot"><button>релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#4</span>note_060 · chunk_0244 <span class="meta">1.37</span><div class="ex">Резервное копирование через pg_dump…</div><div class="annot"><button>релевантна</button><button class="on">нет</button></div></div>
-      <div class="row-item"><span class="rank">#5</span>note_009 · chunk_0027 <span class="meta">0.95</span><div class="ex">Заметки о кофе: помол и температура воды…</div><div class="annot"><button>релевантна</button><button class="on">нет</button></div></div>
-      <div class="meta" style="margin-top:8px">время ответа: 18 мс</div>
+      <div class="col-head"><h3>Sparse</h3><span class="chip kw">ts_rank_cd</span></div>
+      <div class="row-item"><span class="rank">#1</span>note_017 · chunk_0051 <span class="meta">4.21</span><div class="ex">Настройку индекса под нагрузку удобнее проверять, замеряя задержку…</div></div>
+      <div class="row-item"><span class="rank">#2</span>note_042 · chunk_0137 <span class="meta">3.88</span><div class="ex">Параметры m и ef_construction у HNSW задают баланс…</div></div>
+      <div class="row-item"><span class="rank">#3</span>note_031 · chunk_0098 <span class="meta">2.10</span><div class="ex">EXPLAIN ANALYZE показывает, использует ли запрос индекс…</div></div>
+      <div class="row-item"><span class="rank">#4</span>note_060 · chunk_0244 <span class="meta">1.37</span><div class="ex">Резервное копирование через pg_dump…</div></div>
+      <div class="row-item"><span class="rank">#5</span>note_009 · chunk_0027 <span class="meta">0.95</span><div class="ex">Заметки о кофе: помол и температура воды…</div></div>
+      <div class="meta" style="margin-top:8px">пример времени ответа: 18 мс</div>
     </div>
 
     <div class="card">
       <div class="col-head"><h3>Dense</h3><span class="chip sem">cosine</span></div>
-      <div class="row-item"><span class="rank">#1</span>note_042 · chunk_0137 <span class="meta">0.81</span><div class="ex">Параметры m и ef_construction у HNSW задают баланс…</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#2</span>note_055 · chunk_0210 <span class="meta">0.77</span><div class="ex">Если в плане стоит Seq Scan вместо Index Scan…</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#3</span>note_017 · chunk_0051 <span class="meta">0.74</span><div class="ex">Настройку индекса под нагрузку удобнее проверять…</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#4</span>note_008 · chunk_0019 <span class="meta">0.69</span><div class="ex">Для таблицы из нескольких тысяч чанков lists…</div><div class="annot"><button>релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#5</span>note_071 · chunk_0302 <span class="meta">0.52</span><div class="ex">Рецепт борща на три порции…</div><div class="annot"><button>релевантна</button><button class="on">нет</button></div></div>
-      <div class="meta" style="margin-top:8px">время ответа: 22 мс</div>
+      <div class="row-item"><span class="rank">#1</span>note_042 · chunk_0137 <span class="meta">0.81</span><div class="ex">Параметры m и ef_construction у HNSW задают баланс…</div></div>
+      <div class="row-item"><span class="rank">#2</span>note_055 · chunk_0210 <span class="meta">0.77</span><div class="ex">Если в плане стоит Seq Scan вместо Index Scan…</div></div>
+      <div class="row-item"><span class="rank">#3</span>note_017 · chunk_0051 <span class="meta">0.74</span><div class="ex">Настройку индекса под нагрузку удобнее проверять…</div></div>
+      <div class="row-item"><span class="rank">#4</span>note_008 · chunk_0019 <span class="meta">0.69</span><div class="ex">Для таблицы из нескольких тысяч чанков lists…</div></div>
+      <div class="row-item"><span class="rank">#5</span>note_071 · chunk_0302 <span class="meta">0.52</span><div class="ex">Рецепт борща на три порции…</div></div>
+      <div class="meta" style="margin-top:8px">пример времени ответа: 22 мс</div>
     </div>
 
     <div class="card">
       <div class="col-head"><h3>Hybrid (RRF)</h3><span class="chip hyb">порядок RRF</span></div>
-      <div class="row-item"><span class="rank">#1</span>note_042 · chunk_0137 <span class="meta">0.0328</span><div class="ex">sparse #2 · dense #1</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#2</span>note_017 · chunk_0051 <span class="meta">0.0320</span><div class="ex">sparse #1 · dense #3</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#3</span>note_055 · chunk_0210 <span class="meta">0.0161</span><div class="ex">sparse — · dense #2</div><div class="annot"><button class="on">релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#4</span>note_031 · chunk_0098 <span class="meta">0.0159</span><div class="ex">sparse #3 · dense —</div><div class="annot"><button>релевантна</button><button>нет</button></div></div>
-      <div class="row-item"><span class="rank">#5</span>note_008 · chunk_0019 <span class="meta">0.0156</span><div class="ex">sparse — · dense #4</div><div class="annot"><button>релевантна</button><button>нет</button></div></div>
-      <div class="meta" style="margin-top:8px">время ответа: 41 мс</div>
+      <div class="row-item"><span class="rank">#1</span>note_042 · chunk_0137 <span class="meta">0.0328</span><div class="ex">sparse #2 · dense #1</div></div>
+      <div class="row-item"><span class="rank">#2</span>note_017 · chunk_0051 <span class="meta">0.0320</span><div class="ex">sparse #1 · dense #3</div></div>
+      <div class="row-item"><span class="rank">#3</span>note_055 · chunk_0210 <span class="meta">0.0161</span><div class="ex">sparse — · dense #2</div></div>
+      <div class="row-item"><span class="rank">#4</span>note_031 · chunk_0098 <span class="meta">0.0159</span><div class="ex">sparse #3 · dense —</div></div>
+      <div class="row-item"><span class="rank">#5</span>note_008 · chunk_0019 <span class="meta">0.0156</span><div class="ex">sparse — · dense #4</div></div>
+      <div class="meta" style="margin-top:8px">пример времени ответа: 41 мс</div>
     </div>
   </div>
 
   <div class="card meta" style="margin-top:16px;font-size:12px">
-    Значения: sparse — BM25, dense — cosine, hybrid — RRF (k = 60). Сырые оценки между колонками не сравниваются. Колонка «sparse #N / dense #N» у гибрида показывает ранги из исходных списков. Метрики Precision@K, Recall@K и MRR по всему набору — на экране результатов эксперимента.
+    Значения: sparse — ts_rank_cd, dense — cosine, hybrid — RRF (c = 60). Сырые оценки между колонками не сравниваются. Колонка «sparse #N / dense #N» у гибрида показывает ранги из исходных списков. Метрики Precision@K, Recall@K и MRR по всему набору — на экране результатов эксперимента.
   </div>
 
   <div class="row" style="justify-content:center; margin-top:12px">

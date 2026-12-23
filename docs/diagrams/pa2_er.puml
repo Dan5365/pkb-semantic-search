@@ -1,0 +1,27 @@
+@startuml
+entity pkb_notes {
+* note_id : text <<PK>>
+--
+title : text
+body : text
+search_vector : tsvector
+created_at : timestamptz
+}
+entity pkb_chunks {
+* chunk_id : text <<PK>>
+--
+* note_id : text <<FK>>
+text : text
+embedding : vector(384)
+}
+entity pkb_corpus {
+* singleton : boolean <<PK>>
+--
+version : text
+model : text
+}
+entity "queries / qrels (offline)" as qrels
+pkb_notes ||--o{ pkb_chunks
+pkb_corpus .. pkb_chunks : version / model
+qrels .. pkb_notes : note_id reference
+@enduml
