@@ -8,7 +8,7 @@
 ## 1. Method and limitations
 
 - Convenience sample of acquaintances of the team; not representative.
-- The form used fixed-choice answers for questions 5, 6, 7 and 10, which differs from the open-text draft in `docs/interviews/survey.md`. The draft is to be updated to match the form as sent.
+- The deployed Google Form used fixed-choice answers for questions 5, 6, 7, and 10 to make aggregated reporting consistent across respondents.
 - Question 8 was answered by 7 respondents. Question 9 (tool and quality) was answered by 7 respondents, but only 3 of them reported having used semantic search. The reason is under review and these answers are reported as given, without interpretation.
 - Results are descriptive. No statistical inference is made.
 

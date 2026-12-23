@@ -15,6 +15,8 @@
 
 Personal knowledge bases accumulate large collections of unstructured notes. Standard keyword search matches exact lexical tokens only and misses notes when users recall a concept rather than the exact phrasing. This project builds and evaluates a self-contained semantic and hybrid search module using a single PostgreSQL instance with `pgvector`, comparing sparse (PostgreSQL FTS/BM25-style), dense (vector similarity via HNSW), and hybrid (Reciprocal Rank Fusion, `k = 60`) strategies on a labeled corpus of Russian-language personal notes.
 
+**Prior-Work Snapshot:** Greenfield project initiated in Week 1 with no pre-existing codebase or prior production system; all documentation, database schemas, services, datasets, and evaluation scripts are created within the Capstone course.
+
 ## 2. Project Objectives
 
 1. Conduct a literature review (15 sources, 10 peer-reviewed, IEEE format) and compare 4 existing note-search systems across 8 criteria.

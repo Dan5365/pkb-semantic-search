@@ -67,7 +67,10 @@ The research question is which strategy returns relevant notes higher in the lis
 - `frontend/`: React application (added during the thesis)
 
 ## Documents
+- [Project charter](docs/charter.md)
 - [Project proposal](docs/proposal.md)
+- [Scope, MVP and success criteria](docs/scope.md)
+- [User survey summary](docs/survey.md)
 - [Requirements](docs/requirements.md)
 - [Literature review](docs/literature.md)
 - [Comparison of existing systems](docs/existing_systems_comparison.md)
@@ -76,6 +79,7 @@ The research question is which strategy returns relevant notes higher in the lis
 - [Embedding model selection](docs/embedding_model.md)
 - [Verification and evaluation plan](docs/verification_plan.md)
 - [Project management and risks](docs/project_management.md)
+- [AI use statement and log](docs/ai-log.md)
 
 ## Tech Stack
 

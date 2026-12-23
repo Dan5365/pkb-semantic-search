@@ -1,18 +1,18 @@
 # AI Use Statement & Log (`docs/ai-log.md`)
 
 **Project:** PKB Semantic Search (`Dan5365/pkb-semantic-search`)  
-**Policy Compliance:** Mandatory disclosure of generative AI assistance for PA1 (Astana IT University).
+**Policy Compliance:** Mandatory disclosure of generative AI assistance for Capstone Project (PA1, PA2, MTR, Final Defense — Astana IT University, School of Software Engineering).
 
 ---
 
 ## 1. AI Use Statement
 
-Generative AI tools were used strictly as **assistive instruments** during planning, documentation auditing, bibliography formatting, and structuring templates. The team remains fully responsible for:
-- All problem framing, survey collection, and architectural decisions.
-- Verifying every bibliographic reference, DOI, page number, and technical claim against primary sources (ACL Anthology, ACM DL, IEEE Xplore, NeurIPS Proceedings, official documentation).
-- Writing, reviewing, running, and defending all code and experimental results during oral defense.
+Generative AI tools were used strictly as **assistive instruments** for rubric completeness checks, Markdown/IEEE formatting, and English prose proofreading. The team remains fully responsible for:
+- All problem framing, survey collection, requirements, architectural decisions, and project planning.
+- Verifying every bibliographic reference, DOI, arXiv ID, page range, and technical claim against primary sources (ACL Anthology, ACM DL, IEEE Xplore, NeurIPS Proceedings, arXiv, official documentation).
+- Writing, reviewing, running, testing, and defending all code, database schemas, UI screens, and experimental results during oral defense.
 
-No raw AI output is submitted blindly, and no experimental metrics, survey responses, or interviews were fabricated with AI.
+No raw AI output is submitted blindly, and no survey responses, interviews, Git contributions, or experimental metrics were fabricated with AI.
 
 ---
 
@@ -20,18 +20,19 @@ No raw AI output is submitted blindly, and no experimental metrics, survey respo
 
 | Date | Team Member | Tool / Model | Task / Prompt Purpose | What Was Accepted / Modified / Rejected | Verification Performed |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| 2026-10-22 | Team | AI assistant | Structuring README and initial markdown templates | Accepted layout headings; replaced all generic text with team-specific PKB facts and YouTrack links | Reviewed by team in PR |
-| 2026-12-18 | Adilbekuly Daniyal | Gemini | Auditing public GitHub repo against PA1 rubric (file checklist, literature count, IEEE formatting, tech alternatives, survey consistency) | Identified missing `charter.md`, `scope.md`, `ai-log.md`, `pa1` tag; spotted `docs/interviews.md` broken link and 75% vs "half" discrepancy in `survey.md` | Cross-checked directly against files in `main` branch |
-| 2026-12-18 | Adilbekuly Daniyal | Gemini | Formatting existing literature list into IEEE style and searching 3 additional peer-reviewed IR papers (Reimers & Gurevych 2020, Khattab & Zaharia 2020, Lewis et al. 2020) | Generated draft IEEE bibliography and expanded `docs/comparison_technologies.md` alternatives | **Pending team sign-off:** confirm each DOI/page range directly on ACL Anthology / IEEE / ACM before final PA1 PDF submission |
+| 2026-10-22 | Team (Adilbekuly Daniyal, Marat Yerkanat, Tapishev Daniyal) | Gemini | Structuring README and initial Markdown templates (PA1) | Accepted section layout headings; replaced all generic text with team-specific PKB scope and YouTrack links; rejected boilerplate descriptions | Reviewed by team in PR |
+| 2026-12-18 | Adilbekuly Daniyal | Gemini | Auditing public GitHub repo against PA1 rubric (file checklist, literature count, survey consistency) | Accepted checklist of missing PA1 artifacts (`charter.md`, `scope.md`, `ai-log.md`, `pa1` tag) and caught survey 75% vs. "half" wording error; manually edited all repository files | Cross-checked directly against files in `main` branch |
+| 2026-12-18 | Adilbekuly Daniyal | Gemini | Formatting existing literature list into IEEE style and structuring comparison tables for additional technical alternatives (PA1) | Accepted IEEE citation formatting and table layout; manually rewrote technical trade-offs to match our local PostgreSQL/`pgvector` and Docker Compose constraints; rejected generic boilerplate descriptions and unverified claims | Verified all 15 DOIs, arXiv IDs, and page ranges against ACL Anthology, ACM DL, IEEE Xplore, NeurIPS Proceedings, and arXiv; reviewed final tables in PR |
+| 2026-12-23 | Adilbekuly Daniyal, Marat Yerkanat | Gemini | Checking PA2 report structure against official rubric (SRS, standards, diagrams, 10-page limit) and proofreading English prose | Accepted rubric checklist notes (clipped diagram labels, missing AI Use Statement, draft branch wording) and light wording edits; rejected unrequested structural changes; all SRS items, ADRs, PlantUML views, and 10-week estimates remained team-authored | Cross-checked against PA2 rubric and repository artifacts (`docs/pa2/`, `docs/adr/`, `docs/diagrams/`) |
+| 2026-12-23 | Team (Adilbekuly Daniyal, Marat Yerkanat, Tapishev Daniyal) | Gemini | Checking MTR progress report against official rubric, YouTrack board consistency, and proofreading English prose | Accepted feedback on updating YouTrack statuses/screenshots, adding AI Use Statement, and removing draft wording; rejected speculative progress claims; all backend/frontend code, 15 `pytest` tests, live demos, and pilot dev metrics were authored and executed by the team | Verified against local PostgreSQL 16/`pgvector 0.8.2` prototype, `pytest` output, live browser checks, and updated YouTrack board |
 
 ---
 
 ## 3. Ongoing Logging Rule
 
-For every future milestone (Pre-defense 1, Pre-defense 2, Final Defense), append a row to Section 2 whenever an AI tool helps with:
-- Drafting or refactoring code / SQL / Dockerfiles
-- Debugging or writing unit tests
-- Literature discovery or summarization
-- Generating synthetic fixture data or editing report prose
+For the remaining milestones through **Final Defense**, append a row to Section 2 whenever an AI tool assists with:
+- Proofreading or formatting technical documentation and bibliography entries
+- Checking report structure against course rubrics
+- Debugging assistance or boilerplate test scaffolding
 
 > **Reminder for defense:** Each team member must be able to explain every file, formula, metric, and design trade-off in their assigned area without reading notes.

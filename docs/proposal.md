@@ -19,7 +19,7 @@ Personal knowledge bases accumulate large volumes of unstructured notes. Keyword
 
 People who keep personal notes for months or years: students, researchers, developers, and other knowledge workers who use notes for study, work, and planning. These users search by meaning rather than by exact words.
 
-Assumptions about user needs will be checked through interviews with 3–5 personal note-takers (see `docs/survey.md`). The interview results separate confirmed findings from assumptions.
+Assumptions about user needs were checked through an exploratory user survey of personal note-takers (`n = 8`; see `docs/survey.md`), separating confirmed findings from unverified assumptions.
 
 ## Aim
 
