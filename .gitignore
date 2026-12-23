@@ -33,5 +33,6 @@ Thumbs.db
 # Embedding model cache and data
 models/
 data/
+private_data/
 *.bin
 *.safetensors

@@ -2,7 +2,7 @@
 
 **Project:** PKB Semantic Search
 **Author:** Daniyal Adilbekuly, SE-2407
-**Status:** Proposed. The response fields must be agreed with the frontend (Tapishev) before implementation.
+**Status:** Historical PA1 contract. The current PA2 PoC contract and example payloads are in [PA2 API examples](pa2/api_examples.md).
 
 Base URL of the Search Engine service: `http://localhost:8002`
 
@@ -60,7 +60,7 @@ Fields:
 }
 ```
 
-`score` for `hybrid` is the Reciprocal Rank Fusion score. For `sparse` it is the BM25 score, for `dense` the cosine similarity. Scores are comparable only within one strategy.
+`score` for `hybrid` is the Reciprocal Rank Fusion score. For `sparse` it is the PostgreSQL ts_rank_cd score, for `dense` the cosine similarity. Scores are comparable only within one strategy.
 
 **Response, 400 Bad Request** (invalid strategy)
 
