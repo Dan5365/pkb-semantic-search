@@ -1,0 +1,11 @@
+{
+  "notes": 120,
+  "queries": 60,
+  "dev": 20,
+  "test": 40,
+  "pairs": 7200,
+  "positives": 74,
+  "negatives": 7126,
+  "label_status": "provisional",
+  "hashes": "verified"
+}

@@ -1,0 +1,29 @@
+issue_id,state,assignee_display,source
+PKB-27,Open,Daniyal A,board and issue list
+PKB-28,Open,Daniyal A,board and issue list
+PKB-29,Open,daniar.t3009,board and issue list
+PKB-30,Open,daniar.t3009,board and issue list
+PKB-32,Open,maratyerkanat,board and issue list
+PKB-18,In Progress,Daniyal A,board
+PKB-19,In Progress,Daniyal A,board and issue list
+PKB-20,In Progress,Daniyal A,board and issue list
+PKB-21,In Progress,daniar.t3009,board and issue list
+PKB-22,In Progress,daniar.t3009,board and issue list
+PKB-23,In Progress,daniar.t3009,board and issue list
+PKB-24,In Progress,maratyerkanat,board and issue list
+PKB-25,In Progress,maratyerkanat,board and issue list
+PKB-26,In Progress,maratyerkanat,board and issue list
+PKB-31,In Progress,maratyerkanat,board and issue list
+PKB-1,Done,Daniyal A,board
+PKB-8,Done,Daniyal A,board
+PKB-13,Done,daniar.t3009,board
+PKB-16,Done,Daniyal A,board
+PKB-15,Done,maratyerkanat,board
+PKB-7,Done,Daniyal A,board
+PKB-5,Done,Daniyal A,board
+PKB-12,Done,daniar.t3009,board
+PKB-6,Done,Daniyal A,board
+PKB-11,Done,daniar.t3009,board
+PKB-9,Done,daniar.t3009,board
+PKB-2,Done,,board lower edge; assignee not visible
+PKB-14,Done,maratyerkanat,issue details and dated Open to Done transition

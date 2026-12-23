@@ -1,0 +1,46 @@
+{
+  "name": "synthetic_v1",
+  "seed": 20261024,
+  "source": "synthetic",
+  "label_status": "provisional",
+  "notes": 120,
+  "queries": 60,
+  "categories": {
+    "Операционные системы": 10,
+    "Базы данных": 10,
+    "Сети": 10,
+    "Кулинария": 10,
+    "Покупки": 10,
+    "Программирование": 10,
+    "Поездки": 10,
+    "Спорт": 10,
+    "Работа": 10,
+    "Личные финансы": 10,
+    "Планы": 10,
+    "Университет": 10
+  },
+  "types": {
+    "abbreviation": 10,
+    "paraphrase": 10,
+    "mixed": 10,
+    "informal": 10,
+    "typo": 10,
+    "exact": 10
+  },
+  "dev": 20,
+  "test": 40,
+  "pairs": 7200,
+  "positives": 74,
+  "negatives": 7126,
+  "sha256": {
+    "annotation.csv": "1a8c9965016e6ccad4a4b0ec432f5e88f007fa5472efc7d08f0fb9cec7040eac",
+    "notes.jsonl": "aae058592897a049fbd7e395cb3d978a202fff2a03887a10b9b5a3542b60c212",
+    "qrels.csv": "5255ea6d1a244c4c169ac753ffd091689924a04da41fda453f8c2c15b4db0adf",
+    "queries.csv": "711d476ffb01654959d901474e5958c939bfe3d0f4ecd23e5a4d6cfc79cc0e70",
+    "README.md": "a2345530c91e9fc5a6a0653b35836635b98531efcb7a0ffce53d3005f315c534",
+    "review_A.csv": "2d416c5c1543e690e0e4ce2de80851de97bf994320e2d096ae8bb9a676b50bb7",
+    "review_B.csv": "803182d72e9ef37d6a93151a63584c3cc6216f7e2adc0b9ea6d95e45a5002e7e",
+    "splits/dev_queries.csv": "a532112593a6223927f345d0de069b7338c0b1b45af157ff04dace82db4d9d9c",
+    "splits/test_queries.csv": "10a836e5674e237ef23ec4c669965e1052b85547da808e639ee5203f9035d639"
+  }
+}

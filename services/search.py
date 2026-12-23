@@ -1,4 +1,5 @@
 import os
+import logging
 from pathlib import Path
 from functools import lru_cache
 
@@ -10,15 +11,19 @@ from services.retrieval import rrf
 MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 REVISION = "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
 CANDIDATES = 100
+MODEL_ID = MODEL + "@" + REVISION
+logger = logging.getLogger(__name__)
 
 
 def connect():
-    return psycopg.connect(os.environ["PKB_DATABASE_URL"], row_factory=dict_row)
+    return psycopg.connect(os.environ["PKB_DATABASE_URL"], row_factory=dict_row, connect_timeout=5)
 
 
 @lru_cache(maxsize=1)
 def model():
     from sentence_transformers import SentenceTransformer
+    import torch
+    torch.set_num_threads(int(os.getenv("PKB_INFERENCE_THREADS", "4")))
     return SentenceTransformer(MODEL, revision=REVISION, device="cpu")
 
 
@@ -29,30 +34,52 @@ def embed(text):
     return str(encoder.encode(text, normalize_embeddings=True).tolist())
 
 
+def chunk_text(text, tokenizer, size=192, overlap=32):
+    if size <= 0 or not 0 <= overlap < size:
+        raise ValueError("Invalid chunk parameters")
+    tokens = tokenizer.encode(text, add_special_tokens=False)
+    chunks = []
+    for start in range(0, len(tokens), size - overlap):
+        chunks.append(tokenizer.decode(tokens[start:start + size]))
+        if start + size >= len(tokens):
+            break
+    return chunks or [text]
+
+
+def note_chunks(note_id, title, body):
+    encoder = model()
+    chunks = chunk_text(title + " " + body, encoder.tokenizer)
+    if any(len(encoder.tokenizer.encode(chunk)) > encoder.max_seq_length for chunk in chunks):
+        raise ValueError("Chunk exceeds model token limit")
+    vectors = encoder.encode(chunks, normalize_embeddings=True)
+    return [(f"{note_id}-{i}", note_id, chunk, str(vector.tolist()))
+            for i, (chunk, vector) in enumerate(zip(chunks, vectors, strict=True))]
+
+
+def initialize():
+    with connect() as db:
+        db.execute(Path(__file__).with_name("schema.sql").read_text())
+        db.execute("INSERT INTO pkb_corpus(version,model) VALUES ('empty',%s) ON CONFLICT (singleton) DO NOTHING", (MODEL_ID,))
+
+
 def ingest(folder):
     import hashlib
     from search_metrics.dataset_validator import load_notes, validate_dataset
 
     validate_dataset(folder)
     notes = load_notes(folder / "notes.jsonl")
-    encoder = model()
     rows = []
     for note in notes:
-        text = note.get("title", "") + " " + note["text"]
-        tokens = encoder.tokenizer.encode(text, add_special_tokens=False)
-        for i, start in enumerate(range(0, len(tokens), 160)):
-            chunk = encoder.tokenizer.decode(tokens[start:start + 192])
-            rows.append((f'{note["note_id"]}-{i}', note["note_id"], chunk, embed(chunk)))
-            if start + 192 >= len(tokens):
-                break
+        rows.extend(note_chunks(note["note_id"], note.get("title", ""), note["text"]))
     version = hashlib.sha256((folder / "manifest.json").read_bytes()).hexdigest()
+    initialize()
     with connect() as db:
-        db.execute(Path(__file__).with_name("schema.sql").read_text())
-        db.execute("TRUNCATE pkb_chunks, pkb_notes, pkb_corpus")
+        db.execute("SELECT version FROM pkb_corpus FOR UPDATE")
+        db.execute("DELETE FROM pkb_notes")
         with db.cursor() as cursor:
             cursor.executemany("INSERT INTO pkb_notes(note_id,title,body) VALUES (%s,%s,%s)", [(n["note_id"], n.get("title", ""), n["text"]) for n in notes])
             cursor.executemany("INSERT INTO pkb_chunks VALUES (%s,%s,%s,%s::vector)", rows)
-        db.execute("INSERT INTO pkb_corpus(version,model) VALUES (%s,%s)", (version, MODEL + "@" + REVISION))
+        db.execute("UPDATE pkb_corpus SET version=%s,model=%s", (version, MODEL_ID))
     return len(rows)
 
 
@@ -89,12 +116,13 @@ def search(query, strategies, k):
         degraded = False
         if set(strategies) & {"dense", "hybrid"}:
             try:
-                if corpus["model"] != MODEL + "@" + REVISION:
+                if corpus["model"] != MODEL_ID:
                     raise RuntimeError("Model mismatch")
                 vector = embed(query)
             except ValueError:
                 raise
             except Exception:
+                logger.warning("Embedding retrieval unavailable; using sparse fallback", exc_info=True)
                 degraded = True
                 lexical = sparse(db, query)
             if not degraded:

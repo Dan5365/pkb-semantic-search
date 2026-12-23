@@ -19,3 +19,6 @@ CREATE TABLE IF NOT EXISTS pkb_corpus (
 );
 CREATE INDEX IF NOT EXISTS pkb_fts ON pkb_notes USING gin(search_vector);
 CREATE INDEX IF NOT EXISTS pkb_hnsw ON pkb_chunks USING hnsw(embedding vector_cosine_ops) WITH (m=16, ef_construction=64);
+-- Idempotent MTR migration for installations created during PA2.
+ALTER TABLE pkb_notes ADD COLUMN IF NOT EXISTS revision integer NOT NULL DEFAULT 1;
+ALTER TABLE pkb_notes ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now();

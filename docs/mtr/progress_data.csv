@@ -1,0 +1,17 @@
+task_id,baseline_week,baseline_estimated_hours,technical_status,earned_baseline_hours,accepted_date,actual_sprint,actual_hours,actual_cost_kzt,evidence
+P01,1,18,Partial,0,,,,,"SRS and protocol available; supervisor confirmation missing"
+P02,2,22,Done,22,,,,,"real FTS/cosine/RRF, database.txt and integration tests"
+P03,2,20,Done,20,,,,,"local model dimension, deterministic chunking, offline test"
+P04,2,22,Done,22,,,,,"dataset hashes/splits, provisional review forms"
+P05,3,24,Done,24,,,,,"real CRUD, version conflict, rollback and health tests"
+P06,4,24,Done,24,,,,,"React four views and live browser checks"
+P07,4,32,Remaining,0,,,,,"independent consented labels"
+P08,5,24,Remaining,0,,,,,"multilingual selection"
+P09,6,20,Partial,0,,,,,"pilot benchmark done, HNSW audit pending"
+P10,6,20,Partial,0,,,,,"pilot protocol frozen, final freeze pending"
+P11,7,24,Remaining,0,,,,,"held-out evaluation"
+P12,8,20,Remaining,0,,,,,"reference workload"
+P13,8,18,Remaining,0,,,,,"full UX/integration review"
+P14,9,30,Remaining,0,,,,,"independent reproduction and final draft"
+P15,10,18,Remaining,0,,,,,"defense and individual validation"
+
