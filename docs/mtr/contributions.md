@@ -5,14 +5,22 @@ Three kinds of evidence are kept apart here: who is responsible for an area (REA
 | Member | Assigned area | Git evidence | To confirm by the member |
 |---|---|---|---|
 | Daniyal Adilbekuly | Database, Notes API, Search API, FTS, RRF | PA1 documents and later documentation edits under the Danmur account | Own part in `services/`, which was committed from another account |
-| Daniyal Tapishev | Embeddings, chunking, React interface | PR #2 (merge 5a5202d) with prototype commits 08b820a and 1ca8d2f. Their author field is a placeholder ("ТвоеИмя"), so the account does not identify a person | Authorship of the PA1 prototype and of the MTR embedding and `frontend/` code |
+| Daniyal Tapishev | Embeddings, chunking, React interface | PR #2 (merge 5a5202d) with prototype commits 08b820a and 1ca8d2f. Their author field is a placeholder ("ТвоеИмя"), so the account does not identify a person. PR #7: final review changes in the interface, search results, dataset check, report and demo (danial-31 account) | Authorship of the PA1 prototype. Authorship of the original embedding and `frontend/` code is not claimed here: it was committed from the erooohaaa account |
 | Marat Yerkanat | Corpus, annotation, metrics, benchmark, compare API | PKB-14: e0f2f8b, PR #1. PKB-15: PR #3. PKB-31: 0ed21bb, 9d39300, PR #4. PA2: 046e775, 773fbb2, PR #5. MTR: 7a306a4, PR #6 (accounts Yerkanat and erooohaaa, same commit email) | Which parts of the shared PA2 and MTR commits other members wrote |
 
 All of `services/` and `frontend/` entered the repository in commits 773fbb2 and 7a306a4 from the erooohaaa account. The repository contains no separate record of who wrote which part. The team must state this itself before submission. No attribution is guessed here.
 
+## Daniyal Tapishev: summary
+
+- **PR #7.** Fixes to the short note page, the text shown in search results and the dataset check, plus updates of the report and the demo script. The changes are listed below.
+- **Tracker.** PKB-9, 11, 12, 13, 21, 22, 23, 29, 30 and 37 are assigned to Daniyal Tapishev and closed. PKB-40 is open.
+- **New interface.** Choice of the concept and visual style of the star map interface ("Небо заметок"). It is not part of PR #7 and is planned as a separate pull request.
+
+AI assistance in this work is described in the AI Use Statement of the MTR report and in [ai-log.md](../ai-log.md).
+
 ## Final review change (branch `feature/mtr-final-review`)
 
-Requested by Daniyal Tapishev in his area, prepared with Claude (Anthropic). His review of the diff and the approval of another team member are pending.
+Requested by Daniyal Tapishev in his area and prepared with AI assistance, see the AI Use Statement of the MTR report and [ai-log.md](../ai-log.md). Daniyal Tapishev's review of the diff and the approval of another team member are pending.
 
 | Change | Files |
 |---|---|
