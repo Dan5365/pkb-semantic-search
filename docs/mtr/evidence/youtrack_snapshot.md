@@ -36,7 +36,7 @@ Thirteen closed issues have a due date, 23 October 2026 for all of them. Resolve
 
 ## Estimates
 
-Thirteen issues carry an Original estimation. The six closed ones (PKB-27, 28, 29, 30, 36, 37: 11 + 11 + 20 + 24 + 24 + 22) total 112 h, equal to the P02–P06 baseline. The open ones total 248 h, while the remaining PA2 baseline is 224 h. The 24 h difference is PKB-32 (benchmark), whose scope overlaps with PKB-42 (P11–P12). The team should close or merge one of them.
+Thirteen issues carry an Original estimation. The six closed ones (PKB-27, 28, 29, 30, 36, 37: 11 + 11 + 20 + 24 + 24 + 22) total 112 h, equal to the P02–P06 baseline. The remaining (Open and In Progress) issues total 248 h, while the remaining PA2 baseline is 224 h. The 24 h difference is PKB-32 (benchmark), whose scope overlaps with PKB-42 (P11–P12). The team should close or merge one of them.
 
 ## Still missing
 

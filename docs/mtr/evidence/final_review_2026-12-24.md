@@ -1,6 +1,6 @@
 # Final review run — 24 December 2026
 
-Run by Claude (Anthropic) in a Linux cloud container at the request of Daniyal Tapishev. It complements, and does not replace, the team's Windows run of 23 December (`environment.md`, `pytest.txt`, `browser.txt`, `pilot_dev.json`).
+Automated verification run in a Linux container executed during the MTR final review (Daniyal Tapishev). It complements, and does not replace, the team's primary Windows run of 23 December (`environment.md`, `pytest.txt`, `browser.txt`, `pilot_dev.json`).
 
 Environment: PostgreSQL 16.16, pgvector 0.8.2 built from source, database locale C.UTF-8, Python 3.13, Node 22, Google Chrome headless. **Difference from the project setup:** Hugging Face was not reachable, so all-MiniLM-L6-v2 was executed from an ONNX export through a temporary stand-in for `sentence-transformers`. The stand-in is not part of the repository. All 60 rankings of the 23 December benchmark were reproduced with it (see below).
 
