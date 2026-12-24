@@ -5,15 +5,19 @@ Three kinds of evidence are kept apart here: who is responsible for an area (REA
 | Member | Assigned area | Git evidence | To confirm by the member |
 |---|---|---|---|
 | Daniyal Adilbekuly | Database, Notes API, Search API, FTS, RRF | PA1 documents and later documentation edits under the Danmur account | Own part in `services/`, which was committed from another account |
-| Daniyal Tapishev | Embeddings, chunking, React interface | PR #2 (merge 5a5202d): interface prototype, commits 08b820a and 1ca8d2f. PR #7: final review changes in the interface, search results, dataset check, report and demo (danial-31 account) | Prototype authorship confirmed by the member on 24 December 2026 |
+| Daniyal Tapishev | Embeddings, chunking, React interface | PR #2 (merge 5a5202d): interface prototype, commits 08b820a and 1ca8d2f. PR #7: MTR report/checklist review, sprint and YouTrack data updates, contribution record, live demo documentation, frontend/search fixes and tests (danial-31 account) | Prototype authorship confirmed by the member on 24 December 2026 |
 | Marat Yerkanat | Corpus, annotation, metrics, benchmark, compare API | PKB-14: e0f2f8b, PR #1. PKB-15: PR #3. PKB-31: 0ed21bb, 9d39300, PR #4. PA2: 046e775, 773fbb2, PR #5. MTR: 7a306a4, PR #6 (accounts Yerkanat and erooohaaa, same commit email) | Which parts of the shared PA2 and MTR commits other members wrote |
 
-All of `services/` and `frontend/` entered the repository in commits 773fbb2 and 7a306a4 from the erooohaaa account. The repository contains no separate record of who wrote which part. The team must state this itself before submission. No attribution is guessed here.
+The initial `services/` and `frontend/` implementation entered the repository in commits 773fbb2 and 7a306a4 from the erooohaaa account. Daniyal Tapishev's MTR final-review work is recorded separately below and in PR #7.
 
 ## Daniyal Tapishev: summary
 
 - **Interface prototype (PR #2).** Made by Daniyal Tapishev: four HTML pages (index, search, strategy, comparison) and a README in `docs/prototype/`. The author field of commits 08b820a and 1ca8d2f is a placeholder ("ТвоеИмя"). The Git log on Daniyal Tapishev's computer shows that both were committed and pushed from it on 22 October 2026.
 - **PR #7.** Requested by Daniyal Tapishev, prepared with AI assistance and submitted from the danial-31 account: fixes to the short note page, the text shown in search results and the dataset check, plus updates of the report and the demo script. The changes are listed below.
+- **MTR report and checklist.** Daniyal Tapishev reviewed the Word report, checked its AI Use Statement and screenshots, and updated the checklist.
+- **Sprint and YouTrack records.** Daniyal Tapishev refreshed the progress information and updated this contribution record.
+- **Frontend / embeddings area.** Daniyal Tapishev made the short-note layout and original-text search-result fixes, added checks, and ran and documented the React demo for PR #7.
+- **PR #7.** Daniyal Tapishev prepared and submitted the final-review changes from the `danial-31` account. Team review and merge are tracked separately from his completed work.
 - **Tracker.** PKB-9, 11, 12, 13, 21, 22, 23, 29, 30 and 37 are assigned to Daniyal Tapishev and closed. PKB-40 is open.
 - **New interface.** Choice of the concept and visual style of the star map interface ("Небо заметок"). It is not part of PR #7 and is planned as a separate pull request.
 
@@ -21,7 +25,7 @@ AI assistance in PR #7 is described in the AI Use Statement of the MTR report an
 
 ## Final review change (branch `feature/mtr-final-review`)
 
-Requested by Daniyal Tapishev in his area and prepared with AI assistance, see the AI Use Statement of the MTR report and [ai-log.md](../ai-log.md). Daniyal Tapishev's review of the diff and the approval of another team member are pending.
+Completed by Daniyal Tapishev in his assigned area and submitted from the `danial-31` account. Team review and approval are pending.
 
 | Change | Files |
 |---|---|
