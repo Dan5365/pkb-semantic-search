@@ -128,4 +128,4 @@ python -m pytest -q
 
 The benchmark reports real API results, raw rankings and timing. The public synthetic fixture has provisional judgments. Record development configuration before considering a held-out run. See [PA2 SRS](docs/pa2/srs.md), [evaluation plan](docs/pa2/verification_plan.md), and [submission checklist](docs/pa2/submission_checklist.md).
 
-Current MTR evidence: 15 pytest tests passed (including actual database and embedding integration), 120 notes and 120 vectors indexed, two live browser scenarios passed (pilot search and full note lifecycle), 60 development-only benchmark trials. See `docs/mtr/evidence/`. The final confirmatory evaluation and actual sprint/cost records remain pending.
+Current MTR evidence: 16 pytest tests passed (including actual database and embedding integration), 120 notes and 120 vectors indexed, two live browser scenarios passed (pilot search and full note lifecycle), 60 development-only benchmark trials. See `docs/mtr/evidence/`. The final confirmatory evaluation and actual sprint/cost records remain pending.

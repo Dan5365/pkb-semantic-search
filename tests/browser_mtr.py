@@ -37,6 +37,8 @@ def main():
         page.locator('.column').nth(2).locator('.result .link').first.click()
         page.locator('.note-body').wait_for()
         assert page.locator('.note-body').inner_text().strip()
+        # A short note must start at the top of the page, not be centred vertically.
+        assert page.locator('main').bounding_box()['y'] == 0
         page.screenshot(path=args.output / 'note_detail.png', full_page=False)
         page.get_by_role('button', name='Заметки', exact=True).click()
         page.locator('.notes article').first.wait_for()
