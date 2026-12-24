@@ -1,29 +1,42 @@
-issue_id,state,assignee_display,source
-PKB-27,Open,Daniyal A,board and issue list
-PKB-28,Open,Daniyal A,board and issue list
-PKB-29,Open,daniar.t3009,board and issue list
-PKB-30,Open,daniar.t3009,board and issue list
-PKB-32,Open,maratyerkanat,board and issue list
-PKB-18,In Progress,Daniyal A,board
-PKB-19,In Progress,Daniyal A,board and issue list
-PKB-20,In Progress,Daniyal A,board and issue list
-PKB-21,In Progress,daniar.t3009,board and issue list
-PKB-22,In Progress,daniar.t3009,board and issue list
-PKB-23,In Progress,daniar.t3009,board and issue list
-PKB-24,In Progress,maratyerkanat,board and issue list
-PKB-25,In Progress,maratyerkanat,board and issue list
-PKB-26,In Progress,maratyerkanat,board and issue list
-PKB-31,In Progress,maratyerkanat,board and issue list
-PKB-1,Done,Daniyal A,board
-PKB-8,Done,Daniyal A,board
-PKB-13,Done,daniar.t3009,board
-PKB-16,Done,Daniyal A,board
-PKB-15,Done,maratyerkanat,board
-PKB-7,Done,Daniyal A,board
-PKB-5,Done,Daniyal A,board
-PKB-12,Done,daniar.t3009,board
-PKB-6,Done,Daniyal A,board
-PKB-11,Done,daniar.t3009,board
-PKB-9,Done,daniar.t3009,board
-PKB-2,Done,,board lower edge; assignee not visible
-PKB-14,Done,maratyerkanat,issue details and dated Open to Done transition
+issue_id,state,assignee_display,due_date,resolved_date,resolved_minus_due_calendar_days,original_estimation_h,source
+PKB-1,Done,Daniyal A,,2026-10-21,,,"YouTrack issue data, 2026-12-24"
+PKB-2,Done,Daniyal A,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-3,Done,Daniyal A,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-4,Done,Daniyal A,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-5,Done,Daniyal A,,2026-10-21,,,"YouTrack issue data, 2026-12-24"
+PKB-6,Done,Daniyal A,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-7,Done,Daniyal A,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-8,Done,Daniyal A,2026-10-23,2026-12-18,56,,"YouTrack issue data, 2026-12-24"
+PKB-9,Done,daniar.t3009,2026-10-23,2026-10-22,-1,,"YouTrack issue data, 2026-12-24"
+PKB-11,Done,daniar.t3009,2026-10-23,2026-10-22,-1,,"YouTrack issue data, 2026-12-24"
+PKB-12,Done,daniar.t3009,2026-10-23,2026-10-22,-1,,"YouTrack issue data, 2026-12-24"
+PKB-13,Done,daniar.t3009,2026-10-23,2026-10-22,-1,,"YouTrack issue data, 2026-12-24"
+PKB-14,Done,maratyerkanat,2026-10-23,2026-10-21,-2,,"YouTrack issue data, 2026-12-24"
+PKB-15,Done,maratyerkanat,2026-10-23,2026-10-23,0,,"YouTrack issue data, 2026-12-24"
+PKB-16,Done,Daniyal A,2026-10-23,2026-10-22,-1,,"YouTrack issue data, 2026-12-24"
+PKB-18,Done,Daniyal A,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-19,Done,Daniyal A,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-20,Done,Daniyal A,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-21,Done,daniar.t3009,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-22,Done,daniar.t3009,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-23,Done,daniar.t3009,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-24,Done,maratyerkanat,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-25,Done,maratyerkanat,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-26,Done,maratyerkanat,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-27,Done,Daniyal A,,2026-12-23,,11,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-28,Done,Daniyal A,,2026-12-23,,11,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-29,Done,daniar.t3009,,2026-12-23,,20,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-30,Done,daniar.t3009,,2026-12-23,,24,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-31,In Progress,maratyerkanat,,,,32,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-32,Open,maratyerkanat,,,,24,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-33,Done,maratyerkanat,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-34,Done,Daniyal A,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-35,Done,maratyerkanat,,2026-12-23,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-36,Done,Daniyal A,,2026-12-23,,24,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-37,Done,daniar.t3009,,2026-12-23,,22,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-38,In Progress,Daniyal A,,,,,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-39,Open,Daniyal A,,,,18,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-40,Open,daniar.t3009,,,,24,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-41,Open,Daniyal A,,,,40,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-42,Open,maratyerkanat,,,,44,"YouTrack list, board and resolved-date filter, 2026-12-24"
+PKB-43,Open,Daniyal A,,,,66,"YouTrack list, board and resolved-date filter, 2026-12-24"

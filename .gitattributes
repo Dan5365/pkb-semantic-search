@@ -1,0 +1,2 @@
+# The dataset manifest stores SHA-256 hashes of the CRLF files, so every checkout must use CRLF.
+datasets/synthetic_v1/** text eol=crlf

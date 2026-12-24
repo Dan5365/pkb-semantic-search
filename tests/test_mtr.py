@@ -1,4 +1,5 @@
 import os
+import re
 
 import pytest
 from fastapi.testclient import TestClient
@@ -9,11 +10,8 @@ from services.search import chunk_text, connect, initialize, model
 
 
 class WordTokenizer:
-    def encode(self, text, add_special_tokens=False):
-        return text.split()
-
-    def decode(self, tokens):
-        return " ".join(tokens)
+    def __call__(self, text, add_special_tokens=False, return_offsets_mapping=True):
+        return {"offset_mapping": [match.span() for match in re.finditer(r"\S+", text)]}
 
 
 def test_chunk_overlap():
@@ -21,6 +19,12 @@ def test_chunk_overlap():
     assert chunk_text("a b c d", WordTokenizer(), 4, 1) == ["a b c d"]
     with pytest.raises(ValueError):
         chunk_text("a", WordTokenizer(), 2, 2)
+
+
+def test_chunks_keep_original_text():
+    text = "Йога по вторникам, PostgreSQL  и ёлка"
+    assert chunk_text(text, WordTokenizer(), 10, 2) == [text]
+    assert chunk_text(text, WordTokenizer(), 3, 1) == ["Йога по вторникам,", "вторникам, PostgreSQL  и", "и ёлка"]
 
 
 def test_note_input_validation():
@@ -78,6 +82,8 @@ def test_real_end_to_end(real_db):
         single = client.post("/search", json={"query":"индексы PostgreSQL", "strategy":strategy, "k":5}).json()
         assert single["results"] == result["results"]
     assert comparison["strategies"]["sparse"]["results"][0]["note_id"] == identifier
+    dense = comparison["strategies"]["dense"]["results"]
+    assert next(row for row in dense if row["note_id"] == identifier)["excerpt"] == note["title"] + " " + note["body"]
     assert client.get(f"/notes/{identifier}").json()["body"] == note["body"]
     changed = client.put(f"/notes/{identifier}", json={"title":"Другая запись", "body":"Новый текст", "revision":1})
     assert changed.status_code == 200 and changed.json()["revision"] == 2

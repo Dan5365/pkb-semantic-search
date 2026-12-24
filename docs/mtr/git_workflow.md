@@ -1,38 +1,26 @@
-# Proposed Git publication workflow
+# Git publication workflow
 
-The local `feature/mtr` branch is based on PA2 commit `046e775`. Live `origin/main` was `4640bbc` at audit, so PA2 has not been merged into main. Review PA2 integration first or open a stacked MTR PR against `feature/pa2` and retarget after its approval. Avoid accidentally including runtime/model caches, private notes or credentials. The following are proposed commands for the responsible contributors after review. No commits, push, merge, tag or PR were executed for this MTR draft.
+## Current repository state (24 December 2026)
 
-```powershell
-git status --short
-git diff --check
-git add .gitignore services/schema.sql services/search.py services/notes.py services/setup.py services/api.py requirements-mtr.txt
-git commit -m "MTR: implement transactional note lifecycle and integrated retrieval"
-git add frontend/
-git commit -m "MTR: implement React search, notes and comparison views"
-git add tests/test_mtr.py tests/browser_mtr.py tests/browser_crud_mtr.py
-git commit -m "MTR: verify database, model, API and browser scenario"
-git add README.md docs/mtr/ reports/build_mtr.py reports/MTR_PKB_Semantic_Search.docx
-git commit -m "MTR: record pilot evidence, progress and demonstration report"
-```
+- PA2 (`feature/pa2-revised`) was merged into `main` via PR #5 (`bb08873`).
+- Initial MTR prototype and report (`feature/mtr-revised`) were merged into `main` via PR #6 (`42f1d51`).
+- MTR final review fixes, updated YouTrack evidence, and report updates are on `feature/mtr-final-review` in PR #7 against `main`.
 
-Review the staged paths and author identity before each commit. If different members make substantive revisions, commit those revisions under their actual accounts and record genuine review activity. The previous contribution table must be updated with those actual records.
+Avoid committing runtime/model caches, generated `.docx` binaries, private notes, or credentials. Review staged paths and author identity before committing so each contributor's commits remain under their actual Git account.
 
-After explicit authorization to publish, and once PA2 is merged or the stacked target is agreed:
+## Merging PR #7 and tagging `mtr`
 
-```powershell
-git push -u origin feature/mtr
-gh pr create --base main --head feature/mtr --title "MTR: working PKB prototype and pilot evidence" --body "Real PostgreSQL/pgvector retrieval, CRUD, React UI, development-only benchmark, initial tests and MTR progress report."
-```
+Merge PR #7 into `main` using a standard **Merge pull request** commit (not *Squash and merge*) so the commit history preserves both contributors (`danial-31` and `Danmur`).
 
-Use `--base feature/pa2` if PA2 remains an open prerequisite. The team reviews and merges the approved PR through the normal workflow. After it is merged and the user expressly approves the tag, fetch and inspect the exact merged version. Never move an existing submitted tag.
+After PR #7 is reviewed, approved, and merged into `main`, fetch `origin/main`, inspect the exact merged commit, and create the `mtr` tag once (never move an existing submitted tag):
 
 ```powershell
 git fetch origin
 git log origin/main -5 --oneline
 git tag -l mtr
-# Replace MERGED_COMMIT with the inspected, approved MTR commit SHA.
+# Replace MERGED_COMMIT with the inspected, approved MTR merge commit SHA.
 git tag -a mtr MERGED_COMMIT -m "MTR approved prototype demonstration"
 git push origin refs/tags/mtr
 ```
 
-Verify the exact commit and grant instructor access through the team repository. Submit the Word report, repository link and tag in Moodle only after the team approves.
+Rebuild `reports/MTR_PKB_Semantic_Search.docx` locally with `python reports/build_mtr.py`, verify the exact tagged commit, and upload the Word report and repository link to Moodle only after team approval.

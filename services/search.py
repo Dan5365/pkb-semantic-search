@@ -37,11 +37,13 @@ def embed(text):
 def chunk_text(text, tokenizer, size=192, overlap=32):
     if size <= 0 or not 0 <= overlap < size:
         raise ValueError("Invalid chunk parameters")
-    tokens = tokenizer.encode(text, add_special_tokens=False)
+    # Slice the original text by token offsets: decoding an uncased vocabulary loses case and "й".
+    offsets = tokenizer(text, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
     chunks = []
-    for start in range(0, len(tokens), size - overlap):
-        chunks.append(tokenizer.decode(tokens[start:start + size]))
-        if start + size >= len(tokens):
+    for start in range(0, len(offsets), size - overlap):
+        window = offsets[start:start + size]
+        chunks.append(text[window[0][0]:window[-1][1]])
+        if start + size >= len(offsets):
             break
     return chunks or [text]
 
