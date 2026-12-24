@@ -1,4 +1,56 @@
-# YouTrack board snapshot — 23 December 2026
+# YouTrack snapshot — 24 December 2026
+
+Source: the PKB project read from a signed-in team account on 24 December 2026, about 19:00 (UTC+5). Nothing in the tracker was changed. Issue-level data: `youtrack_issues.csv`.
+
+| File | Observable evidence |
+|---|---|
+| youtrack_board_2026-12-24.jpg | Board with 41 uncategorized cards, no sprint selected, empty To Verify column |
+| youtrack_issue_list_2026-12-24.jpg | States of the most recent issues, 41 issues in total |
+| youtrack_tapishev_2026-12-24.jpg | The 11 issues assigned to daniar.t3009: 10 Done, PKB-40 Open |
+
+| State | Count | Issues |
+|---|---:|---|
+| Open | 6 | PKB-32, 39, 40, 41, 42, 43 |
+| In Progress | 2 | PKB-31, 38 |
+| To Verify | 0 | |
+| Done | 33 | PKB-1–9, 11–16, 18–30, 33–37 |
+| Total | 41 | PKB-10 and PKB-17 do not appear in the list |
+
+## Changes since 23 December
+
+The earlier screenshots showed 30 cards: 5 Open, 10 In Progress, 15 Done. Eleven issues (PKB-33–43) have been added. PKB-18–30 moved to Done, and PKB-33–37 were created and closed. The two Done cards that were outside the earlier screenshots are PKB-3 and PKB-4.
+
+## Closure history
+
+| Resolved (UTC+5) | Issues | Count |
+|---|---|---:|
+| 21 October 2026 | PKB-1–7, 14 | 8 |
+| 22 October 2026 | PKB-9, 11, 12, 13, 16 | 5 |
+| 23 October 2026 | PKB-15 | 1 |
+| 18 December 2026 | PKB-8 | 1 |
+| 23 December 2026 | PKB-18–30, 33–37 | 18 |
+
+Eighteen issues were closed on one day. That date records when the board was brought up to date and does not show when each piece of work was finished, so it must not be read as a delivery rate.
+
+Thirteen closed issues have a due date, 23 October 2026 for all of them. Resolved minus due is −2 days for six issues (PKB-2, 3, 4, 6, 7, 14), −1 day for five (PKB-9, 11, 12, 13, 16), 0 for PKB-15 and +56 days for PKB-8 (supervisor meeting). No issue created after October has a due date.
+
+## Estimates
+
+Thirteen issues carry an Original estimation. The six closed ones (PKB-27, 28, 29, 30, 36, 37: 11 + 11 + 20 + 24 + 24 + 22) total 112 h, equal to the P02–P06 baseline. The open ones total 248 h, while the remaining PA2 baseline is 224 h. The 24 h difference is PKB-32 (benchmark), whose scope overlaps with PKB-42 (P11–P12). The team should close or merge one of them.
+
+## Still missing
+
+No issue has a sprint, and there is no logged work or cost. Sprint velocity, historical burndown by sprint and cost variance therefore stay N/A.
+
+## Points for the team to check
+
+- PKB-29 is Done although its title includes a multilingual candidate. That comparison is still open as PKB-40.
+- PKB-37 (P04 pilot evaluation) is assigned to daniar.t3009, while the PA2 plan names Yerkanat as the P04 owner.
+- Assignment shows responsibility in the tracker, not authorship of code. See `../contributions.md`.
+
+---
+
+# Earlier snapshot — 23 December 2026 (superseded, kept as history)
 
 Source: five screenshots supplied by the team on 23 December 2026, captured around 20:01 and 20:25 local time. The project overview also shows three team accounts. The overview image is excluded from repository evidence because it displays email addresses. The retained screenshots contain issue assignments and project status, with no need to include the contact details.
 

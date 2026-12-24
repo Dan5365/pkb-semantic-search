@@ -135,7 +135,7 @@ center('Development of a Semantic Search Module for a Personal Knowledge Base Ba
 for _ in range(2): p('')
 center('Team SE-2407\nDaniyal Adilbekuly — Database and Backend\nDaniyal Tapishev — Embedding Models and Frontend\nMarat Yerkanat — Data Engineering and Evaluation')
 center('Supervisor: Айтмұханбетова Эльвира Айтмұханбетқызы\nAstana, December 2026')
-center('Repository: https://github.com/Dan5365/pkb-semantic-search\nMTR working branch: feature/mtr. Submission tag pending review.')
+center('Repository: https://github.com/Dan5365/pkb-semantic-search\nSubmission tag: mtr, set after the final pull request is approved and merged.')
 
 page('1 Project overview')
 p('The project compares lexical, dense and hybrid retrieval of short Russian personal notes. It supports local storage, note management and search. PA2 established the design, requirements, evaluation protocol and a 336-person-hour baseline [1]. MTR demonstrates an integrated prototype against the official requirement of at least 25% implementation and one complete core scenario [2].')
@@ -147,9 +147,9 @@ p('The local FastAPI service manages notes through CRUD endpoints and calls the 
 table(['Component','Current evidence'],[['Database and retrieval','evidence/database.txt and actual comparison_response.json'],['Notes API','Real CRUD, revision conflict, transaction rollback, health'],['Frontend','Four views, actual search and comparison, source note opening'],['Evaluation','60 scored development requests across the three strategies']],[2.0,4.7])
 
 page('4 Core scenario demonstration')
-p('A note is created or imported, normalized into overlapping chunks, encoded locally and stored with the original body and vector. The user enters a Russian query, chooses a strategy and K, receives ranked notes and opens the original source. Comparison uses the same corpus snapshot. The following images were captured from the running application against the real pilot database.')
+p('A note is created or imported, normalized into overlapping chunks, encoded locally and stored with the original body and vector. The user enters a Russian query, chooses a strategy and K, receives ranked notes and opens the original source. Comparison uses the same corpus snapshot. The following images were captured on 24 December 2026 from the running application with the 120-note pilot corpus.')
 figure(EVIDENCE/'search.png','Figure 1. Hybrid search with real ranked notes and dependency status.')
-p('The live browser smoke test executed all three strategy requests, verified successful responses and opened an original note. A second browser test on the dedicated empty test database created, searched, opened, edited, compared and deleted a note. The source note ID is retained throughout.')
+p('The live browser smoke test executed all three strategy requests, verified successful responses and opened an original note. Both browser scenarios were repeated on 24 December after a layout fix for short notes and a correction that keeps capitals and the letter “й” in semantic excerpts. A second browser test on the dedicated empty test database created, searched, opened, edited, compared and deleted a note. The source note ID is retained throughout.')
 
 page('Core scenario demonstration (continued)')
 figure(EVIDENCE/'comparison.png','Figure 2. Live comparison for “индексы PostgreSQL”.',5.7)
@@ -162,9 +162,9 @@ figure(EVIDENCE/'swagger.png','Figure 4. Actual OpenAPI/Swagger interface, displ
 p('The application retains the PA2 search contract and adds GET/POST /notes and GET/PUT/DELETE /notes/{id}. FastAPI provides API documentation [7]; React provides the interactive interface [8].')
 
 page('6 Initial test results')
-p('The full pytest suite ran with the dedicated empty PostgreSQL test database and cached model in offline mode. Recorded result: 15 passed, 0 failed, 0 skipped, with one dependency deprecation warning (9.79 seconds). The test database is separate from the pilot database.')
+p('The full pytest suite ran with the dedicated empty PostgreSQL test database and cached model in offline mode. Recorded result: 15 passed, 0 failed, 0 skipped, with one dependency deprecation warning (9.79 seconds). After the final review changes the suite has 16 tests, and all passed on 24 December on Linux with an ONNX export of the same model. The test database is separate from the pilot database.')
 table(['Verification area','Evidence'],[['Metrics, qrels, hashes, duplicates, split leakage','Existing PA2 tests and missing-label checks'],['Chunk boundaries and API validation','test_chunk_overlap, test_note_input_validation'],['Actual database/model integration','test_real_empty_database, test_real_end_to_end'],['Failure handling and offline inference','test_embedding_failure_fallback, test_database_failure, test_cached_model_without_external_network'],['Live browser tests','Three strategies, source note, list, Swagger; full create/edit/search/compare/delete lifecycle']],[2.5,4.2])
-figure(EVIDENCE/'pytest_output.png','Figure 5. Browser display of the captured pytest output from the executed suite.',6.4)
+figure(EVIDENCE/'pytest_output.png','Figure 5. Browser display of the captured pytest output, 23 December run (15 tests).',6.4)
 p('The API outage tests use controlled fixtures; actual integration exercises real implementations. The initial CRUD browser run exposed an edit field labeling issue; explicit labels fixed it and the repeat passed. Logs are in docs/mtr/evidence/pytest.txt, browser.txt and browser_crud.txt.')
 heading('7 Preliminary evaluation')
 p('The SHA-256 manifest and binary qrels cover 120 synthetic notes and 60 queries (7,200 pairs, 74 positive judgments). The MTR benchmark used only the 20 development queries, with 40 held-out queries untouched for scoring. All labels are provisional. The frozen PA2 configuration defines candidate depth 100, RRF constant 60 and exact dense search. One warmed HTTP call per strategy and query produced 60 measurements. This is a small pilot rather than the final reference workload.')
@@ -173,28 +173,29 @@ page('Preliminary evaluation (continued)')
 metrics=['p5','p10','r5','r10','mrr10','median_ms','p95_ms']
 table(['Strategy','P@5','P@10','R@5','R@10','MRR@10','Median ms','P95 ms'],[[name]+[f'{summary[name][key]:.3f}' if not key.endswith('_ms') else f'{summary[name][key]:.1f}' for key in metrics] for name in ('sparse','dense','hybrid')],[1.05,.65,.65,.65,.65,.85,1.1,1.1])
 p(f'Hybrid achieved development MRR@10 {summary["hybrid"]["mrr10"]:.3f} and Recall@10 {summary["hybrid"]["r10"]:.3f}, compared with sparse {summary["sparse"]["mrr10"]:.3f} and {summary["sparse"]["r10"]:.3f}. Dense MRR@10 was {summary["dense"]["mrr10"]:.3f}. These observations describe only the provisional pilot. The bilingual/multilingual model comparison, final held-out evaluation, significance testing and reference performance workload remain pending. No tuning or superiority claim follows from these results.')
+p('A repeat run on 24 December showed that the lexical results depend on the database locale. With the C locale all 60 rankings match the table. With C.UTF-8 the sparse MRR@10 is 0.654, hybrid MRR@10 is 0.675 and hybrid Recall@10 is 0.875, while dense results do not change. The C locale does not lowercase Cyrillic letters, so some capitalised words are not normalized. The final evaluation needs one fixed UTF-8 locale. Details are in docs/mtr/evidence/final_review_2026-12-24.md.')
 p('Reproduction uses the exact manifest hash, model revision, 192-token chunks with 32-token overlap, four CPU threads, k=10, note-level ranking and a single frozen development pass. Actual per-query IDs, metrics, latency, configuration and version records are in docs/mtr/evidence/pilot_dev.json, configuration.json and software_versions.json.')
 heading('8 Project planning and progress tracking')
 p('The PA2 ten-week baseline remains the comparison plan. The core engineering tasks P02–P06 are complete as verified technical outputs. P01 still needs formal supervisor confirmation. P09 and P10 have pilot progress but are excluded from earned hours because HNSW and final protocol gates are pending. The remaining 224 baseline hours include consented labeling, model comparison, final evaluation and review.')
 table(['Next week','Task(s)','Remaining baseline h'],[['1','P01, P07 — Confirm protocol and labels',50],['2','P08 — Development model selection',24],['3','P09, P10 — HNSW audit and final freeze',40],['4','P11 — Held-out evaluation',24],['5','P12, P13 — Performance and UX review',38],['6','P14, P15 — Reproduction and defense',48]],[1.0,4.4,1.3])
 
 page('YouTrack progress evidence')
-p('The team supplied board, issue-list and issue-detail screenshots dated 23 December 2026 [9]. The uncategorized row shows 30 cards: 5 Open, 10 In Progress and an empty To Verify column. Done is derived as 30 − 5 − 10 = 15 (50% of the mixed-stage board). Twelve Done cards are visible on the board, and PKB-14 is confirmed Done in its issue detail (13/30 = 43.33% lower bound). Two additional Done cards are outside the images. The PA2 weighted technical estimate is 33.33%.')
-figure(EVIDENCE/'youtrack_board_top.png','Figure 6. Actual YouTrack board, showing the total and implementation issue columns.',6.0)
-figure(EVIDENCE/'youtrack_issue_list.png','Figure 7. Actual issue states and assignees for PKB-27 through PKB-32 and earlier tasks.',6.0)
-p('PKB-27/28 (Adilbekuly), PKB-29/30 (Tapishev) and PKB-32 (Yerkanat) are Open. PKB-31 (Yerkanat) is In Progress. The MTR technical results are available for review, while the broader issue scopes still require acceptance. The full transcription and retained screenshots are in docs/mtr/evidence/youtrack_snapshot.md.')
+p('The YouTrack project was read on 24 December 2026 [9]. The board holds 41 issues: 6 Open, 2 In Progress, none To Verify and 33 Done (80%). The count mixes PA1, PA2 and MTR issues of different size, so the progress measure remains the estimate-weighted 33.33%. The tracker agrees with it: the closed issues that have an estimate total 112 hours.')
+figure(EVIDENCE/'youtrack_board_2026-12-24.jpg','Figure 6. YouTrack board on 24 December 2026 with 41 cards.',5.6)
+figure(EVIDENCE/'youtrack_issue_list_2026-12-24.jpg','Figure 7. States of the most recent issues on 24 December 2026.',5.6)
+p('PKB-27 and PKB-28 (Adilbekuly), PKB-29 and PKB-30 (Tapishev) are Done. PKB-31 (independent annotation, Yerkanat) and PKB-38 (this report, Adilbekuly) are In Progress. The remaining PA2 work is planned in PKB-39 to PKB-43. The full transcription is in docs/mtr/evidence/youtrack_snapshot.md.')
 
 page('Dated issue completion evidence')
 p('The PKB-14 issue history provides verifiable evidence of the completion date and recorded responsibility for the earlier existing-systems comparison. The task was resolved by the recorded assignee on 21 October 2026, two calendar days before its 23 October due date. Its activity contains a link to Pull Request #1, and the local repository independently records commit e0f2f8b and merge ae9c4dc.')
 figure(EVIDENCE/'youtrack_PKB-14.png','Figure 8. PKB-14 issue history showing the deadline, Open → Done transition, assignee and PR #1.',6.5)
 table(['Issue evidence','Recorded value'],[['Issue / assignee','PKB-14 / maratyerkanat'],['Due date','23 October 2026'],['Resolved date','21 October 2026'],['Actual minus due','−2 calendar days (early completion)'],['Repository evidence','PR #1, e0f2f8b, ae9c4dc'],['Sprint / original estimate','No fix version / not estimated']],[2.2,4.5])
-p('This is one confirmed historical task completion and one measured issue-level schedule variance. A sprint-wide completion history and actual resource costs are still necessary for project-level velocity, schedule and cost assessment. The issue history is saved in docs/mtr/evidence/youtrack_issue_history.csv.')
+p('Closure dates are known for all 33 closed issues: 8 on 21 October, 5 on 22 October, 1 on 23 October, 1 on 18 December and 18 on 23 December. The last group was closed in one day when the board was brought up to date, so the dates do not show the pace of work. Thirteen closed issues had the due date 23 October: 11 were closed 1 or 2 days early, PKB-15 on time and PKB-8 56 days late. Issue-level data are in docs/mtr/evidence/youtrack_issues.csv.')
 
 page('9 Velocity and burndown chart')
-p('The chart uses PA2 planned effort and the verified MTR completion snapshot. The supplied YouTrack board is uncategorized, displays Start sprint and shows unset estimates. PKB-14 supplies one dated closure. Full closure history, sprint dates and work logs are unavailable, so historical actual burndown and sprint velocity remain unmeasured.')
+p('The chart uses PA2 planned effort and the verified MTR completion snapshot. No YouTrack issue belongs to a sprint and no work is logged, so sprint velocity and an actual burndown by sprint cannot be calculated.')
 figure(chart,'Figure 9. Planned burndown and single verified technical progress snapshot.',6.5)
 heading('10 Schedule and cost variance')
-table(['Measure','Result and calculation'],[['Verified estimate-weighted completion',f'{earned}/{total} = {percentage:.2f}%'],['Remaining estimate',f'{total} − {earned} = {remaining} h'],['Conditional schedule variance (if PA2 week 5 is the checkpoint)','112 − 186 = −74 baseline person-hours; PV and EV are estimates'],['Actual sprint velocity','Unavailable; accepted completed tasks / sprint or approved story points / sprint'],['Actual issue-level schedule variance','PKB-14: 21 Oct − 23 Oct 2026 = −2 calendar days'],['Aggregate calendar variance','Unavailable; full actual dates and PA2 calendar alignment required'],['Actual cost variance','Unavailable; earned planned cost − actual cost, in KZT; actual effort/rates needed']],[2.25,4.45])
+table(['Measure','Result and calculation'],[['Verified estimate-weighted completion',f'{earned}/{total} = {percentage:.2f}%'],['Remaining estimate',f'{total} − {earned} = {remaining} h'],['Conditional schedule variance (if PA2 week 5 is the checkpoint)','112 − 186 = −74 baseline person-hours; PV and EV are estimates'],['Actual sprint velocity','Unavailable; no sprints are defined in YouTrack'],['Actual issue-level schedule variance','13 issues due 23 Oct 2026: from −2 to +56 calendar days; 11 early, 1 on time, 1 late'],['Aggregate calendar variance','Unavailable; full actual dates and PA2 calendar alignment required'],['Actual cost variance','Unavailable; earned planned cost − actual cost, in KZT; actual effort/rates needed']],[2.25,4.45])
 p('The official MTR week and PA2 relative schedule have not been aligned. The conditional schedule variance must be replaced with actual schedule evidence when available. No actual work hours or expenses are claimed.')
 
 page('11 Updated risk register')
@@ -205,17 +206,21 @@ for line in (MTR/'risk_register.md').read_text(encoding='utf-8').splitlines():
         cells=[c.strip() for c in line.strip('|').split('|')]
         risks.append([cells[0]+' '+cells[1],cells[3],cells[4]+' / '+cells[5]+' / '+cells[6],cells[7],cells[8],cells[9]])
 table(['Risk','Status','P% / I / score','Est. cost','Owner','Response'],risks,[1.55,.8,.9,.85,.95,1.65],compact=True)
-heading('12 Individual contributions')
-table(['Member','Assigned role and verified historical evidence'],[['Daniyal Adilbekuly','PKB-27/28 (Open), database and Search API. Prior shared-author records need confirmation.'],['Daniyal Tapishev','PKB-29/30 (Open), embeddings and UI. PR #2 (5a5202d), prototype commits 08b820a/1ca8d2f (default author).'],['Marat Yerkanat','PKB-14 Done 21 Oct, PR #1; PKB-31 In Progress, PKB-32 Open. Commits 0ed21bb/9d39300, PR #4; PKB-15/PR #3.']],[1.6,5.1])
-p('MTR deliverables require individual review and verified attribution. Each team member must explain the technical decisions relevant to their assigned work during oral review. See contributions.md, individual_speeches.md and defense_questions.md.')
+page('12 Individual contributions')
+table(['Member','Assigned area and tracker issues','Git evidence'],[['Daniyal Adilbekuly','Database and Search API. PKB-27, 28, 36 Done; PKB-38 In Progress','PA1 documents under the Danmur account'],['Daniyal Tapishev','Embeddings and user interface. PKB-29, 30, 37 Done; PKB-40 Open','PR #2 with prototype commits 08b820a and 1ca8d2f (placeholder author). Final review change requested by this member, prepared with AI assistance'],['Marat Yerkanat','Data and evaluation. PKB-33, 35 Done; PKB-31 In Progress; PKB-32, 42 Open','PR #1, #3, #4; PA2 commits 046e775 and 773fbb2; MTR commit 7a306a4']],[1.4,2.7,2.6])
+p('The MTR backend and frontend code entered the repository in shared commits from one account (773fbb2, 7a306a4). Assignment in YouTrack does not prove authorship, so each member confirms their own part in docs/mtr/contributions.md and explains it during the oral review.')
 
-page('13 Remaining work')
-p('Obtain supervisor confirmation of the final evaluation thresholds and consented independent labels. Compare Russian/multilingual embedding candidates using development data; freeze the selected configuration and conduct the held-out test only once. Audit HNSW neighbour recall, complete the reference workload and independent reproducibility check. Reconcile the documented YouTrack issues, add sprint dates, closure history, costs and reviews before final assessment. The current MTR prototype covers the core search workflow, with no expansion of project scope.')
-heading('14 Conclusion')
-p(f'A working local prototype was demonstrated using PostgreSQL 16.16, pgvector 0.8.2 and React. The verified technical task estimate is {percentage:.2f}%, above the MTR 25% requirement. Fifteen automated tests passed and both real browser scenarios succeeded. Initial development-only pilot evaluation is reproducible. Current YouTrack issue assignments and board states are recorded. Sprint history, final research validity and individual oral understanding remain to be confirmed. The working branch is feature/mtr; the tag mtr and remote publication await approval.')
-heading('15 References')
+heading('13 Remaining work')
+p('Obtain supervisor confirmation of the final evaluation thresholds and consented independent labels. Compare Russian/multilingual embedding candidates using development data; freeze the selected configuration and conduct the held-out test only once. Audit HNSW neighbour recall, complete the reference workload and independent reproducibility check. Fix the database locale and repeat the development run. Add sprints and logged hours in YouTrack, and resolve the overlap between PKB-32 and PKB-42. The current MTR prototype covers the core search workflow, with no expansion of project scope.')
+heading('14 AI Use Statement')
+p('Generative AI tools assisted the team. The full log is in docs/ai-log.md.')
+table(['Tool and period','Use'],[['Gemini, October to 23 December 2026','Document templates, rubric completeness checks, IEEE and Markdown formatting, English proofreading'],['Claude (Anthropic), 24 December 2026','MTR final review at the request of Daniyal Tapishev. Claude edited this report and the MTR documents, refreshed the YouTrack data and screenshots, repeated the tests, and wrote small fixes with tests in the frontend and the embedding module']],[2.1,4.6])
+p('The pilot metrics of 23 December were not changed by AI. The team reviews all AI-assisted changes before merge, is responsible for the content, and must be able to explain every design decision and line of code in the defense.')
+heading('15 Conclusion')
+p(f'A working local prototype was demonstrated using PostgreSQL 16.16, pgvector 0.8.2 and React. The verified technical task estimate is {percentage:.2f}%, above the MTR 25% requirement. All 16 automated tests passed and both real browser scenarios succeeded. Initial development-only pilot evaluation is reproducible. YouTrack issue assignments and states of 24 December are recorded. Sprint history, final research validity and individual contributions remain to be confirmed.')
+heading('16 References')
 for ref in [
-    '[1] PKB Semantic Search team, “PA2 Project Plan, Requirements and Design,” 2026. reports/PA2_PKB_Semantic_Search.docx and docs/pa2/.',
+    '[1] PKB Semantic Search team, “PA2 Project Plan, Requirements and Design,” 2026. docs/pa2/ in the project repository.',
     '[2] Astana IT University, “MTR. Midterm Review: Prototype Demonstration,” CP 2026, 6B06102 Software Engineering.',
     '[3] PostgreSQL Global Development Group, PostgreSQL 16 Documentation, Controlling Text Search. https://www.postgresql.org/docs/16/textsearch-controls.html',
     '[4] pgvector contributors, pgvector v0.8.2 documentation. https://github.com/pgvector/pgvector/tree/v0.8.2',
@@ -223,7 +228,7 @@ for ref in [
     '[6] G. V. Cormack, C. L. A. Clarke, and S. Büttcher, “Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,” SIGIR, 2009, doi: 10.1145/1571941.1572114.',
     '[7] FastAPI, Documentation. https://fastapi.tiangolo.com/',
     '[8] React, Documentation. https://react.dev/',
-    '[9] PKB team, YouTrack board, issue-list and PKB-14 issue-history screenshots, 23 Dec. 2026. docs/mtr/evidence/youtrack_snapshot.md and associated screenshot files.',
+    '[9] PKB team, YouTrack board and issue list, 24 Dec. 2026, and PKB-14 issue history, 23 Dec. 2026. docs/mtr/evidence/youtrack_snapshot.md.',
 ]: p(ref)
 doc.save(OUT)
 print(f'Saved {OUT}; completion {percentage:.2f}%')

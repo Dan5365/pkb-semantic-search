@@ -1,20 +1,32 @@
 # Individual contributions
 
+Three kinds of evidence are kept apart here: who is responsible for an area (README, PA2 plan), who is assigned in YouTrack, and which account made the Git commits. Only the last one says anything about authorship, and only for the account.
 
-| Member | Assigned technical area | Verified historical repository evidence | MTR evidence to review and own |
+| Member | Assigned area | Git evidence | To confirm by the member |
 |---|---|---|---|
-| Daniyal Adilbekuly | Database, Notes API, Search API, FTS, RRF | Historical requirements and design under shared Danmur author; individual attribution needs team confirmation | services/schema.sql, notes.py, search.py, api.py and database tests |
-| Daniyal Tapishev | Local embeddings, model integration, chunking, React | Historical PR #2 merge 5a5202d and prototype commits 08b820a, 1ca8d2f; default author requires confirmation; PKB-13 documented in PA1 | model loader, chunk_text, frontend/, browser test |
-| Marat Yerkanat | Corpus, annotation, metrics, benchmark, compare API, protocol | PKB-14: issue history, PR #1, commit e0f2f8b and merge ae9c4dc; 0ed21bb and 9d39300 by erooohaaa, merged PR #4 (PKB-31); PR #3 merge 5e09bcf (PKB-15 historical plan); PA2 046e775 by erooohaaa | dataset validation, evaluation protocol, pilot_dev.json, compare integration |
+| Daniyal Adilbekuly | Database, Notes API, Search API, FTS, RRF | PA1 documents and later documentation edits under the Danmur account | Own part in `services/`, which was committed from another account |
+| Daniyal Tapishev | Embeddings, chunking, React interface | PR #2 (merge 5a5202d) with prototype commits 08b820a and 1ca8d2f. Their author field is a placeholder ("ТвоеИмя"), so the account does not identify a person | Authorship of the PA1 prototype and of the MTR embedding and `frontend/` code |
+| Marat Yerkanat | Corpus, annotation, metrics, benchmark, compare API | PKB-14: e0f2f8b, PR #1. PKB-15: PR #3. PKB-31: 0ed21bb, 9d39300, PR #4. PA2: 046e775, 773fbb2, PR #5. MTR: 7a306a4, PR #6 (accounts Yerkanat and erooohaaa, same commit email) | Which parts of the shared PA2 and MTR commits other members wrote |
 
-## Verified tracker assignments as of 23 December 2026
+All of `services/` and `frontend/` entered the repository in commits 773fbb2 and 7a306a4 from the erooohaaa account. The repository contains no separate record of who wrote which part. The team must state this itself before submission. No attribution is guessed here.
 
-| Member (YouTrack account) | MTR issues assigned | Visible completed historical issues |
+## Final review change (branch `feature/mtr-final-review`)
+
+Requested by Daniyal Tapishev in his area, prepared with Claude (Anthropic). His review of the diff and the approval of another team member are pending.
+
+| Change | Files |
+|---|---|
+| Short notes start at the top of the page instead of the middle | `frontend/src/style.css`, `tests/browser_mtr.py` |
+| Semantic results show the original text with capitals and "й"; vectors are unchanged | `services/search.py`, `tests/test_mtr.py` |
+| The dataset passes its hash check in a fresh clone on any system | `.gitattributes` |
+| Report, tracker data, demo script and AI disclosure updated | `docs/`, `reports/build_mtr.py` |
+
+## Tracker assignments as of 24 December 2026
+
+| Member (YouTrack account) | Done | Open or In Progress |
 |---|---|---|
-| Daniyal Adilbekuly (Daniyal A) | PKB-27 and PKB-28, both Open | PKB-1, 5, 6, 7, 8, 16 |
-| Daniyal Tapishev (daniar.t3009) | PKB-29 and PKB-30, both Open | PKB-9, 11, 12, 13 |
-| Marat Yerkanat (maratyerkanat) | PKB-31 In Progress, PKB-32 Open; also PKB-24/25/26 In Progress | PKB-14 (resolved 21 Oct 2026, due 23 Oct, PR #1), PKB-15 |
+| Daniyal Adilbekuly (Daniyal A) | PKB-1–8, 16, 18, 19, 20, 27, 28, 34, 36 | PKB-38 (In Progress), PKB-39, 41, 43 |
+| Daniyal Tapishev (daniar.t3009) | PKB-9, 11, 12, 13, 21, 22, 23, 29, 30, 37 | PKB-40 |
+| Marat Yerkanat (maratyerkanat) | PKB-14, 15, 24, 25, 26, 33, 35 | PKB-31 (In Progress), PKB-32, 42 |
 
-The visible assignments confirm ownership of the listed tracker issues, including earlier work. They do not establish individual authorship of the MTR implementation or acceptance of the open tasks. The board captures precede final review. See [tracker snapshot](evidence/youtrack_snapshot.md) and five original retained screenshots in evidence/.
-
-GitHub: https://github.com/Dan5365/pkb-semantic-search/pull/1, https://github.com/Dan5365/pkb-semantic-search/pull/4 and https://github.com/Dan5365/pkb-semantic-search/pull/3. Tracker: https://pkb-team.youtrack.cloud/projects/PKB. The PKB-14 screenshot and local Git provide a dated historical contribution record. Individual MTR reviews and logged work remain to be confirmed. Shared-author history is preserved. No new commit, PR or review is fabricated.
+Logged hours are not available for anyone. Details: [tracker snapshot](evidence/youtrack_snapshot.md). Pull requests: https://github.com/Dan5365/pkb-semantic-search/pulls?q=is%3Apr. Tracker: https://pkb-team.youtrack.cloud/projects/PKB.
