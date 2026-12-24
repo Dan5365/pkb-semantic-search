@@ -17,7 +17,7 @@ All of `services/` and `frontend/` entered the repository in commits 773fbb2 and
 - **Tracker.** PKB-9, 11, 12, 13, 21, 22, 23, 29, 30 and 37 are assigned to Daniyal Tapishev and closed. PKB-40 is open.
 - **New interface.** Choice of the concept and visual style of the star map interface ("Небо заметок"). It is not part of PR #7 and is planned as a separate pull request.
 
-AI assistance in PR #7 and in the new interface is described in the AI Use Statement of the MTR report and in [ai-log.md](../ai-log.md).
+AI assistance in PR #7 is described in the AI Use Statement of the MTR report and in [ai-log.md](../ai-log.md). The new interface was also built with AI assistance, which its own pull request will record.
 
 ## Final review change (branch `feature/mtr-final-review`)
 
