@@ -13,14 +13,14 @@ The initial `services/` and `frontend/` implementation entered the repository in
 ## Daniyal Tapishev: summary
 
 - **Interface prototype (PR #2).** Made by Daniyal Tapishev: four HTML pages (index, search, strategy, comparison) and a README in `docs/prototype/`. The author field of commits 08b820a and 1ca8d2f is a placeholder ("ТвоеИмя"). The Git log on Daniyal Tapishev's computer shows that both were committed and pushed from it on 22 October 2026.
-- **PR #7 (final review).** Prepared and submitted by Daniyal Tapishev from the `danial-31` account (with light AI debugging/test assistance logged in `docs/ai-log.md`): short-note layout fix, original-text search excerpts, dataset CRLF check, plus report, checklist, YouTrack and demo script updates. The changes are listed below and reviewed by Daniyal Adilbekuly (`Danmur`) in PR #7.
+- **PR #7 (final review).** Prepared and submitted by Daniyal Tapishev from the `danial-31` account: short-note layout fix, original-text search excerpts, dataset CRLF check, plus report, checklist, YouTrack and demo script updates. The changes are listed below and reviewed by Daniyal Adilbekuly (`Danmur`) in PR #7.
 - **MTR report and checklist.** Daniyal Tapishev reviewed the Word report, checked its AI Use Statement and screenshots, and updated the checklist.
 - **Sprint and YouTrack records.** Daniyal Tapishev refreshed the progress information and updated this contribution record.
 - **Frontend / embeddings area.** Directed and reviewed the short-note layout fix, original-text search excerpts, automated checks, and updated demo documentation for PR #7.
 - **Tracker.** PKB-9, 11, 12, 13, 21, 22, 23, 29, 30 and 37 are assigned to Daniyal Tapishev and closed. PKB-40 is open.
 - **New interface.** Choice of the concept and visual style of the star map interface ("Небо заметок"). It is an optional UI-only presentation concept outside PR #7 and MTR, with no change to project scope, planned as a separate pull request.
 
-Any assistive AI tool usage during PR #7 is documented in Section 14 of the MTR report and in [ai-log.md](../ai-log.md).
+Historical AI use on earlier project work is recorded in [ai-log.md](../ai-log.md).
 
 ## Final review change (branch `feature/mtr-final-review`)
 
