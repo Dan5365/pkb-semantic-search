@@ -16,33 +16,31 @@ def main():
         browser = playwright.chromium.launch(executable_path=args.browser, headless=True)
         page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
         page.goto(args.url)
-        page.get_by_text("Локальное подключение", exact=True).wait_for(timeout=120000)
-        page.get_by_label("Поисковый запрос").fill("индексы PostgreSQL")
-        for strategy in ("sparse", "dense", "hybrid"):
-            page.get_by_label("Стратегия").select_option(strategy)
-            with page.expect_response(lambda response: response.url.endswith('/search') and response.request.method == 'POST') as call:
-                page.get_by_role("button", name="Найти", exact=True).click()
-            result = call.value.json()
-            assert result["status"] == "ok" and result["requested_strategy"] == strategy
-            assert result["results"]
-            page.locator('.result').first.wait_for()
-        page.screenshot(path=args.output / 'search.png', full_page=False)
-        page.get_by_role('button', name='Сравнение', exact=True).click()
+        page.get_by_text("База и модель работают", exact=True).wait_for(timeout=120000)
         with page.expect_response(lambda response: response.url.endswith('/search/compare')) as call:
-            page.get_by_role('button', name='Сравнить', exact=True).click()
+            page.get_by_label("Поисковый запрос").fill("индексы PostgreSQL")
+            page.get_by_role("button", name="Найти", exact=True).click()
         data = call.value.json()
-        assert all(entry['status'] == 'ok' for entry in data['strategies'].values())
-        page.locator('.column').nth(2).locator('.result').first.wait_for()
+        for strategy, name in (("sparse", "По словам"), ("dense", "По смыслу"), ("hybrid", "Гибрид")):
+            assert data["strategies"][strategy]["status"] == "ok" and data["strategies"][strategy]["results"]
+            page.get_by_role("button", name=name, exact=True).click()
+            assert page.locator('.hits li button').count() == data["strategies"][strategy]["returned_count"]
+        page.wait_for_timeout(3000)
+        page.screenshot(path=args.output / 'search.png', full_page=False)
+        page.get_by_role('button', name='Три неба', exact=True).click()
+        page.locator('.sky-name').nth(2).wait_for()
+        page.wait_for_timeout(3000)
         page.screenshot(path=args.output / 'comparison.png', full_page=False)
-        page.locator('.column').nth(2).locator('.result .link').first.click()
-        page.locator('.note-body').wait_for()
-        assert page.locator('.note-body').inner_text().strip()
-        # A short note must start at the top of the page, not be centred vertically.
-        assert page.locator('main').bounding_box()['y'] == 0
+        page.get_by_role("button", name="Гибрид", exact=True).click()
+        page.locator('.hits li button').first.click()
+        page.locator('.note-text').wait_for()
+        assert page.locator('.note-text').inner_text().strip()
+        page.wait_for_timeout(2000)
         page.screenshot(path=args.output / 'note_detail.png', full_page=False)
-        page.get_by_role('button', name='Заметки', exact=True).click()
-        page.locator('.notes article').first.wait_for()
-        assert page.locator('.notes article').count() == 120
+        page.get_by_role('button', name='Закрыть', exact=True).click()
+        page.get_by_role('button', name='Все заметки', exact=True).click()
+        page.locator('.rows li').first.wait_for()
+        assert page.locator('.rows li').count() == 120
         page.screenshot(path=args.output / 'notes.png', full_page=False)
         page.goto(args.url + '/docs')
         page.locator('.opblock').first.wait_for(timeout=60000)

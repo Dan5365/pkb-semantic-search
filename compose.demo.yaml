@@ -1,0 +1,35 @@
+# The whole site with one command: docker compose -f compose.demo.yaml up -d --build --wait
+# compose.yaml stays the development database. This demo has its own name and its own data.
+name: pkb-demo
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: pkb
+      POSTGRES_USER: pkb
+      # The database is reachable only from the site container, no port is published.
+      POSTGRES_PASSWORD: pkb-demo
+    volumes:
+      - pkb_demo:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "pkb", "-d", "pkb"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  site:
+    build: .
+    image: pkb-demo-site
+    environment:
+      PKB_DATABASE_URL: postgresql://pkb:pkb-demo@database:5432/pkb
+    ports:
+      - "127.0.0.1:${PKB_PORT:-8002}:8002"
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=20)"]
+      interval: 5s
+      timeout: 25s
+      retries: 60
+volumes:
+  pkb_demo:

@@ -1,47 +1,209 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {createRoot} from 'react-dom/client';
+import '@fontsource/forum';
+import '@fontsource-variable/commissioner';
 import './style.css';
+import {api, notePath} from './api.js';
+import {createSky} from './sky.js';
+import {ownTitle, plural, seedQuery, shortText} from './text.js';
+import {colors, Constellation, Marked, NoteForm, NoteList, NoteView, Panel, strategies} from './Panel.jsx';
 
-const labels={sparse:'Лексический',dense:'Семантический',hybrid:'Гибридный'};
-const tabs=[['search','Поиск'],['notes','Заметки'],['compare','Сравнение']];
+const LIMITS = [7, 10, 20];
+const THREE = ['sparse', 'hybrid', 'dense'];
+const EMPTY_MAP = {stars: [], constellations: []};
 
-async function api(path, method='GET', body) {
-  const response=await fetch(path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});
-  if(!response.ok){let message=`HTTP ${response.status}`;try{const error=await response.json();message=error.detail||error.message||message;}catch{}throw new Error(message);}
-  return response.status===204?null:response.json();
+function readRecent() {
+  try { const list = JSON.parse(localStorage.getItem('pkb-recent')); return Array.isArray(list) ? list.filter(q => typeof q === 'string') : []; } catch { return []; }
 }
 
-function Results({result,onOpen}){
-  if(!result)return null;
-  return <section className="results"><div className="result-heading"><strong>{result.returned_count} результатов</strong><span className="score-type">{result.score_type}</span></div>
-    {result.status==='degraded'&&<p role="alert" className="notice">Семантическая модель недоступна. Показаны результаты лексического поиска.</p>}
-    {!result.results.length&&<p className="empty">По запросу ничего не найдено.</p>}
-    {result.results.map(row=><article key={row.note_id} className="result"><div className="result-top"><span className="rank">{row.rank}</span><button className="link" onClick={()=>onOpen(row.note_id)}>{row.title||row.note_id}</button></div><p>{row.excerpt}</p><div className="result-meta"><span>Источник: {row.note_id}</span><span>{row.score.toFixed(4)}</span></div></article>)}
-  </section>;
+function systemText(health) {
+  if (!health) return 'Проверка подключения…';
+  if (health.database !== 'ok') return 'База недоступна';
+  return health.embedding_service === 'ok' ? 'База и модель работают' : 'База работает, модель недоступна';
 }
 
-function App(){
-  const [view,setView]=useState('search'),[query,setQuery]=useState(''),[strategy,setStrategy]=useState('hybrid'),[k,setK]=useState(5);
-  const [result,setResult]=useState(null),[comparison,setComparison]=useState(null),[notes,setNotes]=useState([]),[selected,setSelected]=useState(null);
-  const [title,setTitle]=useState(''),[body,setBody]=useState(''),[editing,setEditing]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(''),[health,setHealth]=useState(null);
-  useEffect(()=>{let alive=true;api('/health').then(x=>alive&&setHealth(x)).catch(()=>alive&&setHealth({database:'unavailable',embedding_service:'unavailable'}));return()=>{alive=false};},[]);
-  async function run(action){setBusy(true);setError('');try{await action();}catch(e){setError(e.message);}finally{setBusy(false);}}
-  function navigate(next){setView(next);setError('');if(next==='notes')run(async()=>setNotes(await api('/notes')));}
-  function open(id){run(async()=>{const note=await api(`/notes/${encodeURIComponent(id)}`);setSelected(note);setTitle(note.title);setBody(note.body);setEditing(false);setView('detail');});}
-  function create(){setSelected(null);setTitle('');setBody('');setEditing(true);setError('');setView('detail');}
-  function save(event){event.preventDefault();run(async()=>{const payload={title,body,...(selected?{revision:selected.revision}:{})};const note=await api(selected?`/notes/${encodeURIComponent(selected.note_id)}`:'/notes',selected?'PUT':'POST',payload);setSelected(note);setTitle(note.title);setBody(note.body);setEditing(false);setResult(null);setComparison(null);});}
-  function remove(){if(!window.confirm('Удалить заметку?'))return;run(async()=>{await api(`/notes/${encodeURIComponent(selected.note_id)}`,'DELETE');setSelected(null);setView('notes');setNotes(await api('/notes'));setResult(null);setComparison(null);});}
-  function submit(event){event.preventDefault();const compare=view==='compare';if(compare)setComparison(null);else setResult(null);run(async()=>{const payload={query,k};if(compare)setComparison(await api('/search/compare','POST',payload));else setResult(await api('/search','POST',{...payload,strategy}));});}
-  const searchView=view==='search'||view==='compare';
-  return <div className="layout"><aside><div className="brand"><span className="brand-mark">P</span><div>PKB<span className="brand-sub">База знаний</span></div></div><nav>{tabs.map(([id,label])=><button key={id} disabled={busy} className={view===id||id==='notes'&&view==='detail'?'active':''} onClick={()=>navigate(id)}>{label}</button>)}</nav><div className="system"><small>Состояние системы</small><div><i className={health?.database==='ok'?'ok':'off'}/> PostgreSQL</div><div><i className={health?.embedding_service==='ok'?'ok':'off'}/> Модель embeddings</div><span className="system-caption">{health?health.database==='ok'?'Локальное подключение':'Нет подключения':'Проверка…'}</span></div></aside>
-    <main><header><div><h1>{view==='search'?'Поиск по заметкам':view==='compare'?'Сравнение стратегий':view==='notes'?'Мои заметки':selected?selected.title:'Новая заметка'}</h1><p>{view==='search'?'Найдите нужную информацию по содержанию заметок.':view==='compare'?'Один запрос, три метода ранжирования.':view==='notes'?'Хранение и редактирование текстовых заметок.':selected?`Источник: ${selected.note_id}`:'Введите название и текст.'}</p></div>{view==='notes'&&<button className="primary" onClick={create} disabled={busy}>+ Новая заметка</button>}</header>
-    {error&&<div className="notice" role="alert">Ошибка: {error}</div>}{busy&&<p className="loading" role="status">Выполняется запрос…</p>}
-    {searchView&&<><form className="search-card" onSubmit={submit}><label htmlFor="query">Поисковый запрос</label><div className="search-row"><input id="query" value={query} onChange={e=>setQuery(e.target.value)} required maxLength={500} placeholder="Например, как настроить PostgreSQL"/><button className="primary" disabled={busy||!query.trim()}>{view==='compare'?'Сравнить':'Найти'}</button></div><div className="filters">{view==='search'&&<label>Стратегия<select value={strategy} onChange={e=>setStrategy(e.target.value)}>{Object.entries(labels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}<label>Количество результатов<select value={k} onChange={e=>setK(Number(e.target.value))}>{[5,10,20,50].map(n=><option key={n}>{n}</option>)}</select></label></div></form>
-      {view==='search'&&<Results result={result} onOpen={open}/>}{view==='compare'&&comparison&&<><p className="caption">Оценки сопоставимы только внутри каждой стратегии.</p><div className="comparison">{Object.keys(labels).map(key=><div key={key} className="column"><h2>{labels[key]}</h2><Results result={comparison.strategies[key]} onOpen={open}/></div>)}</div></>}
-      {!busy&&!error&&!(view==='search'?result:comparison)&&<div className="empty panel">Введите запрос, чтобы начать поиск.</div>}</>}
-    {view==='notes'&&<div className="panel notes">{!notes.length&&!busy&&<p className="empty">Пока нет заметок. Создайте первую.</p>}{notes.map(note=><article key={note.note_id}><button className="link" onClick={()=>open(note.note_id)} disabled={busy}>{note.title}</button><p>{note.body.slice(0,170)}{note.body.length>170?'…':''}</p><small>{note.note_id} · версия {note.revision}</small></article>)}</div>}
-    {view==='detail'&&<div className="panel detail"><button className="secondary" disabled={busy} onClick={()=>navigate('notes')}>← Все заметки</button>{editing?<form onSubmit={save}><label htmlFor="note-title">Название</label><input id="note-title" required maxLength={300} value={title} onChange={e=>setTitle(e.target.value)}/><label htmlFor="note-body">Текст</label><textarea id="note-body" required maxLength={50000} rows={12} value={body} onChange={e=>setBody(e.target.value)}/><button className="primary" disabled={busy||!title.trim()||!body.trim()}>Сохранить</button>{selected&&<button type="button" className="secondary" onClick={()=>setEditing(false)}>Отмена</button>}</form>:<><p className="note-body">{selected?.body}</p><div className="actions"><button className="primary" disabled={busy} onClick={()=>setEditing(true)}>Редактировать</button><button className="danger" disabled={busy} onClick={remove}>Удалить</button></div></>}</div>}
-    </main></div>;
+function useNarrow() {
+  const [query] = useState(() => window.matchMedia('(max-width: 760px)')), [narrow, setNarrow] = useState(query.matches);
+  useEffect(() => { const update = () => setNarrow(query.matches); query.addEventListener('change', update); return () => query.removeEventListener('change', update); }, [query]);
+  return narrow;
+}
+
+function App() {
+  const [input, setInput] = useState(''), [mode, setMode] = useState('hybrid'), [limit, setLimit] = useState(LIMITS[0]);
+  const [found, setFound] = useState(null), [recent, setRecent] = useState(readRecent);
+  const [notes, setNotes] = useState([]), [map, setMap] = useState(EMPTY_MAP), [panel, setPanel] = useState(null), [health, setHealth] = useState(null);
+  const [searching, setSearching] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(''), [panelError, setPanelError] = useState('');
+  const [names, setNames] = useState([]), [hover, setHover] = useState(''), [mapped, setMapped] = useState(false);
+  const canvas = useRef(null), backdrop = useRef(null), dock = useRef(null), strip = useRef(null), sky = useRef(null), handlers = useRef({});
+  const request = useRef(0), dirty = useRef(false), narrow = useNarrow();
+
+  // Без модели сервер отдаёт лексическую выдачу под всеми именами, сравнивать нечего
+  const view = found?.degraded ? 'sparse' : mode, shown = useMemo(() => !found ? [] : view === 'all' ? THREE : [view], [found, view]);
+  const byId = useMemo(() => new Map(notes.map(n => [n.note_id, n])), [notes]);
+  const groupOf = useMemo(() => new Map(map.stars.map(s => [s.note_id, s.constellation])), [map]);
+  const groupName = id => map.constellations.find(c => c.id === id)?.name || '';
+  const openId = panel?.kind === 'note' ? panel.note.note_id : '', group = panel?.kind === 'group' ? panel.id : null;
+
+  const load = useCallback(async () => {
+    // Первая раскладка звёзд занимает несколько секунд, список заметок её не ждёт
+    const stars = api('/map').then(setMap).finally(() => setMapped(true));
+    await Promise.all([api('/notes').then(setNotes), stars]);
+  }, []);
+  useEffect(() => {
+    api('/health').then(setHealth).catch(() => setHealth({database: 'unavailable'}));
+    load().catch(e => setError(e.message));
+  }, [load]);
+
+  useEffect(() => {
+    sky.current = createSky({
+      canvas: canvas.current, backdrop: backdrop.current,
+      onPick: id => id ? handlers.current.open(id) : handlers.current.close(),
+      onGroup: id => handlers.current.showPanel({kind: 'group', id}), onHover: setHover,
+    });
+    return () => sky.current.destroy();
+  }, []);
+  useEffect(() => {
+    const stars = map.stars.filter(s => byId.has(s.note_id)).map(s => { const n = byId.get(s.note_id); return {id: s.note_id, p: s.position, group: s.constellation, label: ownTitle(n) || n.body}; });
+    sky.current.setStars(stars, Object.fromEntries(map.constellations.map(c => [c.id, c.name])));
+  }, [map, byId]);
+  useEffect(() => {
+    sky.current.setViews(shown.map(key => ({key, color: colors[key], hits: found.result[key].map(r => ({id: r.note_id, rank: r.rank}))})));
+  }, [found, shown]);
+  // Куда смотрит камера: на открытую заметку, созвездие, найденное или всё небо
+  useEffect(() => {
+    const s = sky.current; s.setOpen(openId); s.setGroup(group);
+    if (openId) s.fly(openId);
+    else if (group !== null) s.fit(map.stars.filter(x => x.constellation === group).map(x => x.note_id));
+    else if (found) s.fit(shown.flatMap(key => found.result[key].map(r => r.note_id)));
+    else s.home();
+  }, [openId, group, found, shown, map, narrow]);
+
+  // Небо занимает место, свободное от списка, карточки и строки запроса
+  useLayoutEffect(() => {
+    const place = () => {
+      const below = dock.current.offsetHeight, one = found && view !== 'all';
+      document.body.style.setProperty('--dock', `${below}px`);
+      sky.current?.setArea({narrow, left: !narrow && one ? 340 : 0, right: panel && !narrow ? 428 : 0, top: narrow ? 80 : view === 'all' && found ? 165 : 50, ground: narrow && panel ? window.innerHeight * .64 + 8 : below + (narrow && strip.current ? strip.current.offsetHeight + 40 : 44)});
+      setNames(found && view === 'all' && sky.current ? THREE.map((key, i) => { const b = sky.current.viewBox(i, 3); return {key, left: narrow ? 16 : b.x + b.w / 2, top: narrow ? b.y + 6 : 104}; }) : []);
+    };
+    // Небо создаётся в эффекте после первой разметки, поэтому первый замер идёт следующим кадром
+    const first = requestAnimationFrame(place), watcher = new ResizeObserver(place);
+    watcher.observe(dock.current); watcher.observe(document.body);
+    return () => { cancelAnimationFrame(first); watcher.disconnect(); };
+  }, [found, view, panel !== null, narrow]);
+
+  // seed — заметка, от которой идёт поиск: сама она в выдаче не нужна
+  async function search(query, seed, k = limit) {
+    const mine = ++request.current;
+    setSearching(true); setError('');
+    try {
+      const data = await api('/search/compare', 'POST', {query, k: seed ? k + 1 : k});
+      if (mine !== request.current) return;
+      const degraded = Object.values(data.strategies).some(s => s.status === 'degraded'), result = {};
+      for (const key of Object.keys(strategies)) {
+        const rows = degraded && key !== 'sparse' ? [] : data.strategies[key].results;
+        result[key] = rows.filter(r => r.note_id !== seed).slice(0, k).map((r, i) => ({...r, rank: i + 1}));
+      }
+      setFound({result, degraded, limit: k, query, seed}); setInput(query);
+    } catch (e) {
+      if (mine === request.current) setError(e.message);
+    } finally {
+      if (mine === request.current) setSearching(false);
+    }
+  }
+  function ask(query) {
+    if (!close()) return;
+    const next = [query, ...recent.filter(q => q !== query)].slice(0, 6);
+    setRecent(next);
+    try { localStorage.setItem('pkb-recent', JSON.stringify(next)); } catch { /* без истории можно работать */ }
+    search(query);
+  }
+  function reset() {
+    if (!close()) return;
+    request.current++; setSearching(false); setFound(null); setInput(''); setMode('hybrid'); setError('');
+  }
+
+  function showPanel(next) {
+    if (dirty.current && !window.confirm('Закрыть без сохранения?')) return false;
+    dirty.current = false; setPanelError(''); setHover(''); setPanel(next);
+    return true;
+  }
+  const close = () => showPanel(null);
+  async function open(id) {
+    setError('');
+    try { const note = await api(notePath(id)); showPanel({kind: 'note', note}); } catch (e) { setError(e.message); }
+  }
+  async function run(action) {
+    setBusy(true); setPanelError('');
+    try { await action(); } catch (e) { setPanelError(e.message); } finally { setBusy(false); }
+  }
+  const save = values => run(async () => {
+    const old = panel.note;
+    const note = await api(old ? notePath(old.note_id) : '/notes', old ? 'PUT' : 'POST', old ? {...values, revision: old.revision} : values);
+    dirty.current = false;
+    await load().catch(e => setError(e.message));
+    showPanel({kind: 'note', note});
+    if (found) await search(found.query, found.seed, found.limit);
+  });
+  const remove = () => run(async () => {
+    const id = panel.note.note_id;
+    await api(notePath(id), 'DELETE');
+    showPanel(null);
+    await load().catch(e => setError(e.message));
+    if (found?.seed === id) reset(); else if (found) await search(found.query, found.seed, found.limit);
+  });
+  handlers.current = {open, close, showPanel};
+
+  useEffect(() => {
+    const key = e => { if (e.key !== 'Escape') return; if (panel) close(); else if (found) reset(); };
+    document.addEventListener('keydown', key);
+    return () => document.removeEventListener('keydown', key);
+  });
+
+  const point = id => { setHover(id); sky.current.setHover(id); };
+  const rowProps = {onOpen: open, onHover: point};
+  const near = useMemo(() => (map.stars.find(s => s.note_id === openId)?.similar ?? []).map(id => byId.get(id)).filter(Boolean), [map, openId, byId]);
+  const both = found ? found.result.sparse.filter(r => found.result.dense.some(d => d.note_id === r.note_id)).length : 0;
+  const caption = !panel ? '' : panel.kind === 'note' ? `${groupName(groupOf.get(openId)) ? `Созвездие «${groupName(groupOf.get(openId))}», ` : ''}${openId.slice(0, 8)}, версия ${panel.note.revision}`
+    : panel.kind === 'edit' ? (panel.note ? `Правка ${panel.note.note_id.slice(0, 8)}` : 'Новая заметка') : panel.kind === 'group' ? 'Созвездие' : plural(notes.length, 'заметка', 'заметки', 'заметок');
+
+  return <div className={panel ? 'with-panel' : ''}>
+    <canvas ref={backdrop} aria-hidden="true"/>
+    <canvas ref={canvas} className="stars" role="img" aria-label="Карта заметок в виде звёздного неба. Те же заметки доступны списком через кнопку «Все заметки»."/>
+    <div className="title"><h1>Небо заметок</h1><p>{found ? (view === 'all' ? '' : 'Свет ведёт к тому, что нашлось. Чем ярче луч, тем выше место.') : `${plural(notes.length, 'заметка', 'заметки', 'заметок')}. Звёзды разложены по смыслу, но приблизительно. Небо можно крутить и приближать.`}</p></div>
+    <div className="tools"><button onClick={() => showPanel({kind: 'list'})}>Все заметки</button><button onClick={() => showPanel({kind: 'edit'})}>Новая заметка</button></div>
+    {error && <p className="notice" role="alert">{error}</p>}
+    {found?.degraded && <p className="notice" role="alert">Модель недоступна, поэтому показан только поиск по словам.</p>}
+
+    {found && view !== 'all' && <ol className="hits" ref={strip} aria-label="Найденные заметки">
+      {found.result[view].map(r => <li key={r.note_id}><button className={r.note_id === (hover || openId) ? 'on' : ''} style={{'--c': colors[view]}} onClick={() => open(r.note_id)} onMouseEnter={() => point(r.note_id)} onMouseLeave={() => point('')}>
+        <b>{r.rank}</b><span><Marked text={shortText(byId.get(r.note_id) || {title: r.title, body: r.excerpt})} query={found.query}/></span>
+      </button></li>)}
+      {!found.result[view].length && <li><p>{view === 'sparse' ? 'Таких слов в заметках нет.' : 'Ничего не нашлось.'}</p></li>}
+    </ol>}
+    {names.map(({key, left, top}) => <div key={key} className="sky-name" style={{'--c': colors[key], left, top}}>{strategies[key]}<small>{key === 'hybrid' ? `слова и смысл сошлись на ${both} из ${found?.limit}` : `найдено ${found?.result[key].length}`}</small></div>)}
+
+    <div className="dock" ref={dock}>
+      {found ? <div className="modes" role="group" aria-label="Стратегия">
+        {Object.entries({...strategies, all: 'Три неба'}).map(([key, name]) => <button key={key} aria-pressed={view === key} disabled={found.degraded && key !== 'sparse'} onClick={() => { if (close()) setMode(key); }}>{colors[key] && <i style={{'--c': colors[key]}}/>}{name}</button>)}
+        <select aria-label="Количество результатов" value={limit} disabled={searching} onChange={e => { const k = Number(e.target.value); setLimit(k); search(found.query, found.seed, k); }}>{LIMITS.map(n => <option key={n} value={n}>первые {n}</option>)}</select>
+      </div> : <div className="tries" aria-label="Недавние запросы">{recent.map(q => <button key={q} onClick={() => ask(q)}>{q}</button>)}</div>}
+      <form className="ask" role="search" onSubmit={e => { e.preventDefault(); if (input.trim()) ask(input.trim()); }}>
+        <input id="query" aria-label="Поисковый запрос" maxLength={500} autoComplete="off" placeholder="О чём вспомнить?" value={input} onChange={e => setInput(e.target.value)}/>
+        {found && <button type="button" onClick={reset}>Сбросить</button>}
+        <button className="solid" disabled={searching || !input.trim()}>Найти</button>
+      </form>
+      <p className="status" role="status">{searching ? 'Ищу…' : mapped ? systemText(health) : 'Раскладываю звёзды…'}</p>
+    </div>
+
+    {panel && <Panel key={`${panel.kind}${openId}${group ?? ''}`} label={{note: 'Заметка', edit: 'Правка', list: 'Все заметки', group: 'Созвездие'}[panel.kind]} caption={caption} onClose={close}>
+      {panelError && <p className="error" role="alert">{panelError}</p>}
+      {panel.kind === 'note' && <NoteView note={panel.note} found={found} near={near} busy={busy} {...rowProps} onEdit={() => showPanel({kind: 'edit', note: panel.note})} onDelete={remove} onSeed={() => { const {note} = panel; close(); search(seedQuery(note.body), note.note_id); }}/>}
+      {panel.kind === 'edit' && <NoteForm note={panel.note} busy={busy} onSave={save} onDirty={value => { dirty.current = value; }}/>}
+      {panel.kind === 'list' && <NoteList notes={notes} {...rowProps}/>}
+      {panel.kind === 'group' && <Constellation name={groupName(panel.id)} notes={notes.filter(n => groupOf.get(n.note_id) === panel.id)} {...rowProps}/>}
+    </Panel>}
+  </div>;
 }
 
 createRoot(document.getElementById('root')).render(<App/>);

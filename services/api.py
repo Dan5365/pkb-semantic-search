@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator
 from typing import Literal
 
 from services.search import connect, model, search
-from services import notes
+from services import notes, sky
 
 app = FastAPI(title="PKB Semantic Search", version="0.2.0")
 logger = logging.getLogger(__name__)
@@ -123,6 +123,11 @@ def single(request: SearchRequest):
 def compare(request: CompareRequest):
     strategies = execute(request.query, ["sparse", "dense", "hybrid"], request.k)
     return {"corpus_version": strategies["sparse"]["corpus_version"], "strategies": strategies}
+
+
+@app.get("/map")
+def note_map():
+    return note_operation(sky.note_map)
 
 
 frontend = Path(__file__).resolve().parents[1] / "frontend" / "dist"
